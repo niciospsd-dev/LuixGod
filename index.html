@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1B1B1B">
 <meta property="og:title" content="LuixGod — Mídia Kit 2026">
 <meta property="og:description" content="Criador de conteúdo e streamer de Rainbow Six Siege. +1,4M de visualizações no trimestre.">
-<meta property="og:image" content="img/luis-camisa.webp">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/htv7lvo.css">
 <link rel="preload" href="fonts/epic-pro.otf" as="font" type="font/otf" crossorigin>
@@ -384,6 +384,7 @@ h2.bt::before{left:-34px;top:-22px;border-right:0;border-bottom:0}
 h2.bt::after{right:-34px;bottom:-16px;border-left:0;border-top:0}
 .slide.red h2.bt::before,.slide.red h2.bt::after{border-color:#fff}
 @media (hover:hover){h2.bt:hover{letter-spacing:.025em}h2.bt:hover::before{left:-16px;top:-8px;opacity:1}h2.bt:hover::after{right:-16px;bottom:-4px;opacity:1}}
+h2.bt.fitting,h2.bt.fitting *{transition:none!important}
 h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opacity:1}h2.bt.aim-on::after{right:-12px;bottom:-4px;opacity:1}
 @media (prefers-reduced-motion:reduce){h2.bt,h2.bt::before,h2.bt::after{transition:opacity .2s}h2.bt:hover,h2.bt.aim-on{letter-spacing:-.01em}}
 /* ================= RESPONSIVE ================= */
@@ -472,7 +473,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero" data-sec="top" data-label="Capa">
   <div class="hero-art">
-    <div class="duo"><img class="duo-card" src="img/card-vermelho.webp" alt="" width="1709" height="2000" fetchpriority="high"><img class="duo-p" src="img/luis-camisa.webp" alt="Luis &quot;LuixGod&quot; Pirola" width="865" height="1064" fetchpriority="high"></div>
+    <div class="ph fill" role="img" aria-label="Espaço reservado para foto"><span><b>Foto principal</b><small>img/hero.jpg · 1200×1320</small></span></div>
   </div>
   <div class="wrap">
     <div class="hero-copy">
@@ -664,7 +665,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
   <span class="hud" aria-hidden="true"></span><span class="hud-k" aria-hidden="true">Grid 04 · Aliados</span>
   <div class="wrap">
     <span class="lbl rv">Parcerias</span>
-    <figure class="shot media"><img class="cut" src="img/luis-microfone.webp" alt="LuixGod com o microfone Fifine, parceira do canal" width="832" height="999" loading="lazy"></figure>
+    <figure class="shot media"><div class="ph " style="aspect-ratio:900/1252" role="img" aria-label="Espaço reservado para foto"><span><b>Foto · parcerias</b><small>img/parcerias.jpg · 900×1250</small></span></div></figure>
     <div>
       <h2 class="disp glow rv bt c"><span class="ln"><span>Quem já confiou?</span></span></h2>
       <div class="logos">
@@ -814,6 +815,16 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
     const aio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;aio.unobserve(e.target);const h=e.target;setTimeout(()=>{h.classList.add('aim-on');setTimeout(()=>h.classList.remove('aim-on'),1400)},700)}),{threshold:.6});
     $$('h2.bt').forEach(h=>aio.observe(h));
   }
+  /* títulos se encaixam na coluna: mede já com as letras abertas da mira e, se alguma linha não couber, reduz a fonte até caber */
+  const fitTitles=()=>{$$('h2.bt').forEach(h=>{
+    h.style.fontSize='';h.classList.add('fitting','aim-on');
+    const lns=[...h.querySelectorAll('.ln')],over=()=>lns.some(l=>l.scrollWidth>l.clientWidth+1);
+    let fs=parseFloat(getComputedStyle(h).fontSize),n=0;
+    while(over()&&n++<30){fs*=.96;h.style.fontSize=fs+'px'}
+    h.classList.remove('aim-on');h.offsetWidth;h.classList.remove('fitting');
+  })};
+  let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitTitles,120)});
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(fitTitles);fitTitles();
   /* interactive tactical grid: hovered cells light up and fade (trail), row/column scan lines, click = ping */
   const CELL=80,COLS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   $$('.hud').forEach(h=>{
