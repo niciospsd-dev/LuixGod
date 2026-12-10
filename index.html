@@ -501,7 +501,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
 <section class="hero" id="hero" data-sec="top" data-label="Capa">
   <div class="hero-art op" id="op">
     <div class="op-ring" aria-hidden="true"></div>
-    <canvas id="op3d" data-src="img/luis-turnaround.jpg" tabindex="0" role="img" aria-label="Modelo 3D do LuixGod. Arraste ou use as setas para girar."></canvas>
+    <canvas id="op3d" data-src="img/luixgod-3d.glb" tabindex="0" role="img" aria-label="Modelo 3D do LuixGod. Arraste ou use as setas para girar."></canvas>
     <div class="op-hud" aria-hidden="true">
       <div class="op-tl">
         <span>Operador ◆ 01</span>
@@ -779,7 +779,8 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
   </div>
 </footer>
 
-<script src="js/operador.js" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/operador.js"></script>
 <script>
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
