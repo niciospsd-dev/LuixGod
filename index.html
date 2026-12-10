@@ -377,6 +377,15 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
 .partners .shot img.cut{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35));-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 98%),linear-gradient(270deg,#000 76%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 74%,transparent 98%),linear-gradient(270deg,#000 76%,transparent 99%);mask-composite:intersect}
 @media (max-width:900px){.hero-art .duo-card{left:50%;translate:-62% 0;height:86%}.hero-art .duo-p{left:50%;translate:-50% 0;height:84%}}
 @media (prefers-reduced-motion:reduce){.hero-art .duo-card,.hero-art .duo-p{transform:none;opacity:1;transition:none}}
+/* MIRA TRAVADA — ao passar o mouse no título, as cantoneiras fecham sobre ele e as letras abrem um pouco (no celular roda uma vez quando o título aparece) */
+h2.bt{transition:letter-spacing .45s var(--ease)}
+h2.bt::before,h2.bt::after{content:"";position:absolute;width:clamp(14px,1.4vw,22px);height:clamp(14px,1.4vw,22px);border:3px solid var(--red-hi);opacity:0;pointer-events:none;transition:inset .45s var(--ease),opacity .25s}
+h2.bt::before{left:-34px;top:-22px;border-right:0;border-bottom:0}
+h2.bt::after{right:-34px;bottom:-16px;border-left:0;border-top:0}
+.slide.red h2.bt::before,.slide.red h2.bt::after{border-color:#fff}
+@media (hover:hover){h2.bt:hover{letter-spacing:.025em}h2.bt:hover::before{left:-16px;top:-8px;opacity:1}h2.bt:hover::after{right:-16px;bottom:-4px;opacity:1}}
+h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opacity:1}h2.bt.aim-on::after{right:-12px;bottom:-4px;opacity:1}
+@media (prefers-reduced-motion:reduce){h2.bt,h2.bt::before,h2.bt::after{transition:opacity .2s}h2.bt:hover,h2.bt.aim-on{letter-spacing:-.01em}}
 /* ================= RESPONSIVE ================= */
 @media (max-width:1080px){
   .top ul{display:none}
@@ -800,6 +809,11 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
     const ul=dock.firstElementChild,a=ul.querySelector('a.act');if(a&&ul.scrollWidth>ul.clientWidth)ul.scrollTo({left:a.parentElement.offsetLeft-(ul.clientWidth-a.offsetWidth)/2});
   };
   addEventListener('scroll',dockFit,{passive:true});addEventListener('resize',dockFit);dockFit();
+  /* mira travada no toque: sem mouse, a mira trava uma vez quando o título entra na tela */
+  if(!matchMedia('(hover:hover)').matches){
+    const aio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;aio.unobserve(e.target);const h=e.target;setTimeout(()=>{h.classList.add('aim-on');setTimeout(()=>h.classList.remove('aim-on'),1400)},700)}),{threshold:.6});
+    $$('h2.bt').forEach(h=>aio.observe(h));
+  }
   /* interactive tactical grid: hovered cells light up and fade (trail), row/column scan lines, click = ping */
   const CELL=80,COLS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   $$('.hud').forEach(h=>{
