@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1B1B1B">
 <meta property="og:title" content="LuixGod — Mídia Kit 2026">
 <meta property="og:description" content="Criador de conteúdo e streamer de Rainbow Six Siege. +1,4M de visualizações no trimestre.">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:image" content="img/luis-camisa.webp">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/htv7lvo.css">
 <link rel="preload" href="fonts/epic-pro.otf" as="font" type="font/otf" crossorigin>
@@ -355,6 +355,22 @@ section{position:relative;overflow-x:clip}
 .dock.snap,.dock.snap ul{transition:none!important}
 body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-events:none}
 @media (max-width:600px){.dock-slot{min-height:58px}}
+/* FOTOS — hero: Luis recortado na frente do card vermelho com a planta do mapa */
+.duo{position:absolute;inset:0;overflow:hidden}
+.hero-art .duo-card{position:absolute;left:clamp(-60px,-2vw,0px);bottom:-4%;height:92%;width:auto;max-width:none;opacity:.95;transform:translateY(30px);opacity:0;transition:transform 1.4s var(--ease),opacity 1s}
+.hero-art .duo-p{position:absolute;left:clamp(40px,8vw,150px);bottom:0;height:88%;width:auto;max-width:none;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));transform:translateY(40px) scale(1.02);opacity:0;transition:transform 1.6s .15s var(--ease),opacity 1.1s .15s;
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.hero.go .hero-art .duo-card,.hero.go .hero-art .duo-p{transform:none;opacity:1}
+.duo::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+/* plataformas: celulares recortados sobre um fundo de planta */
+.pshot{position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(60% 55% at 50% 60%,rgba(214,10,0,.28),transparent 70%),linear-gradient(180deg,#1d1c1c,#121111);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pshot::before{content:"";position:absolute;inset:-40%;z-index:-1;background:var(--bp) 0 0/520px repeat;opacity:.07;transform:rotate(-17deg)}
+.pshot img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;padding:18px 18px 0;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+#p-tw .pshot img{object-fit:cover;object-position:50% 100%;padding:0}
+/* parcerias: Luis com o Fifine, recortado sobre o vermelho */
+.partners .shot img.cut{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,#000 82%,transparent);mask-composite:intersect}
+@media (max-width:900px){.hero-art .duo-card{left:50%;translate:-62% 0;height:86%}.hero-art .duo-p{left:50%;translate:-50% 0;height:84%}}
+@media (prefers-reduced-motion:reduce){.hero-art .duo-card,.hero-art .duo-p{transform:none;opacity:1;transition:none}}
 /* ================= RESPONSIVE ================= */
 @media (max-width:1080px){
   .top ul{display:none}
@@ -441,7 +457,7 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero" data-sec="top" data-label="Capa">
   <div class="hero-art">
-    <div class="ph fill" role="img" aria-label="Espaço reservado para foto"><span><b>Foto principal</b><small>img/hero.jpg · 1200×1320</small></span></div>
+    <div class="duo"><img class="duo-card" src="img/card-vermelho.webp" alt="" width="1709" height="2000" fetchpriority="high"><img class="duo-p" src="img/luis-camisa.webp" alt="Luis &quot;LuixGod&quot; Pirola" width="865" height="1064" fetchpriority="high"></div>
   </div>
   <div class="wrap">
     <div class="hero-copy">
@@ -505,7 +521,7 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
     <div class="panels rv">
       <!-- Instagram -->
       <div class="panel" id="p-ig" role="tabpanel" aria-labelledby="t-ig">
-        <figure class="pshot"><div class="ph fill" role="img" aria-label="Espaço reservado para foto"><span><b>Foto · instagram</b><small>img/instagram.jpg · 900×1235</small></span></div></figure>
+        <figure class="pshot"><img src="img/instagram.webp" alt="Celular com o perfil do Instagram do LuixGod" width="696" height="909" loading="lazy"></figure>
         <div class="pdata">
           <div class="phead"><h3>Instagram</h3><a href="https://instagram.com/luixgod" target="_blank" rel="noopener">@luixgod ↗</a></div>
           <div class="cards">
@@ -518,7 +534,7 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
 
       <!-- TikTok -->
       <div class="panel" id="p-tt" role="tabpanel" aria-labelledby="t-tt" hidden>
-        <figure class="pshot"><div class="ph fill" role="img" aria-label="Espaço reservado para foto"><span><b>Foto · tiktok</b><small>img/tiktok.jpg · 900×1235</small></span></div></figure>
+        <figure class="pshot"><img src="img/tiktok.webp" alt="Celular com o perfil do TikTok do LuixGod" width="1136" height="1043" loading="lazy"></figure>
         <div class="pdata">
           <div class="phead"><h3>TikTok</h3><a href="https://www.tiktok.com/@luixgod" target="_blank" rel="noopener">@luixgod ↗</a></div>
           <div class="cards c2">
@@ -533,7 +549,7 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
 
       <!-- Twitch -->
       <div class="panel" id="p-tw" role="tabpanel" aria-labelledby="t-tw" hidden>
-        <figure class="pshot"><div class="ph fill" role="img" aria-label="Espaço reservado para foto"><span><b>Foto · twitch</b><small>img/twitch.jpg · 1500×500</small></span></div></figure>
+        <figure class="pshot"><img src="img/twitch.webp" alt="Celular com o canal da Twitch do LuixGod" width="1751" height="792" loading="lazy"></figure>
         <div class="pdata">
           <div class="phead"><h3>Twitch</h3><a href="https://www.twitch.tv/luixxgod" target="_blank" rel="noopener">/luixxgod ↗</a></div>
           <div class="cards c2">
@@ -547,7 +563,7 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
 
       <!-- YouTube -->
       <div class="panel" id="p-yt" role="tabpanel" aria-labelledby="t-yt" hidden>
-        <figure class="pshot"><div class="ph fill" role="img" aria-label="Espaço reservado para foto"><span><b>Foto · youtube</b><small>img/youtube.jpg · 900×1235</small></span></div></figure>
+        <figure class="pshot"><img src="img/youtube.webp" alt="Celular com o canal do YouTube do LuixGod" width="696" height="909" loading="lazy"></figure>
         <div class="pdata">
           <div class="phead"><h3>YouTube</h3><a href="https://www.youtube.com/@luixgod" target="_blank" rel="noopener">@luixgod ↗</a></div>
           <div class="cards c2">
@@ -581,31 +597,31 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
     -->
     <div class="reels">
       <article class="reel rv">
-        <div class="slot" data-video="" data-poster="" data-href="">
+        <div class="slot" data-video="" data-poster="img/reels/azami.jpg" data-href="https://www.instagram.com/p/DbdflGORxem/">
           <span class="ph" aria-hidden="true"><i></i><small>Espaço para vídeo 9:16</small></span>
           <div class="ov"><span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>52,7 mil views</span><h3>Play de Azami no Kafe</h3></div>
         </div>
       </article>
       <article class="reel rv">
-        <div class="slot" data-video="" data-poster="" data-href="">
+        <div class="slot" data-video="" data-poster="img/reels/operador.jpg" data-href="https://www.instagram.com/p/DcyeWcORBaw/">
           <span class="ph" aria-hidden="true"><i></i><small>Espaço para vídeo 9:16</small></span>
           <div class="ov"><span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>28,2 mil views</span><h3>Que operador vai ser retirado?</h3></div>
         </div>
       </article>
       <article class="reel rv">
-        <div class="slot" data-video="" data-poster="" data-href="">
+        <div class="slot" data-video="" data-poster="img/reels/solid.jpg" data-href="https://www.instagram.com/reel/DdrKIB4yXlt/">
           <span class="ph" aria-hidden="true"><i></i><small>Espaço para vídeo 9:16</small></span>
           <div class="ov"><span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>21,6 mil views</span><h3>Guia tático: Solid Snake</h3></div>
         </div>
       </article>
       <article class="reel rv">
-        <div class="slot" data-video="" data-poster="" data-href="">
+        <div class="slot" data-video="" data-poster="img/reels/patch.jpg" data-href="https://www.instagram.com/reel/DdtruF6N9ew/">
           <span class="ph" aria-hidden="true"><i></i><small>Espaço para vídeo 9:16</small></span>
           <div class="ov"><span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>18,8 mil views</span><h3>Patch Note Y11S3.1</h3></div>
         </div>
       </article>
       <article class="reel rv">
-        <div class="slot" data-video="" data-poster="" data-href="">
+        <div class="slot" data-video="" data-poster="img/reels/fluxo.jpg" data-href="https://www.instagram.com/reel/DdSNL71BkLE/">
           <span class="ph" aria-hidden="true"><i></i><small>Espaço para vídeo 9:16</small></span>
           <div class="ov"><span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>10 mil views</span><h3>Fluxo W7M Esports Bundle</h3></div>
         </div>
@@ -633,7 +649,7 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
   <span class="hud" aria-hidden="true"></span><span class="hud-k" aria-hidden="true">Grid 04 · Aliados</span>
   <div class="wrap">
     <span class="lbl rv">Parcerias</span>
-    <figure class="shot media"><div class="ph " style="aspect-ratio:900/1252" role="img" aria-label="Espaço reservado para foto"><span><b>Foto · parcerias</b><small>img/parcerias.jpg · 900×1250</small></span></div></figure>
+    <figure class="shot media"><img class="cut" src="img/luis-microfone.webp" alt="LuixGod com o microfone Fifine, parceira do canal" width="832" height="999" loading="lazy"></figure>
     <div>
       <h2 class="disp glow rv bt c"><span class="ln"><span>Quem já confiou?</span></span></h2>
       <div class="logos">
