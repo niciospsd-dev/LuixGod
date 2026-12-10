@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none" stroke="#fff" stroke-linecap="square">
+  <!-- Original tactical floor-plan tile (seamless 900×900). Walls = thick, interior = medium, details = thin. -->
+  <!-- exterior walls with door / window gaps -->
+  <g stroke-width="10">
+    <path d="M40 60 H330 M380 60 H620 M670 60 H860 V300 M860 350 V560 M860 610 V840 H560 M510 840 H250 M200 840 H40 V620 M40 570 H40 M40 520 V60"/>
+  </g>
+  <!-- interior walls -->
+  <g stroke-width="6">
+    <path d="M40 260 H170 M220 260 H420 V60"/>
+    <path d="M420 260 V380 M420 430 V520 H300 M250 520 H40"/>
+    <path d="M620 60 V180 M620 230 V330 H700 M750 330 H860"/>
+    <path d="M520 330 H620 M520 330 V470 M520 520 V640 H700 M750 640 H860"/>
+    <path d="M300 520 V680 M300 730 V840"/>
+    <path d="M150 680 H300"/>
+    <path d="M620 640 V760 M620 800 V840"/>
+  </g>
+  <!-- thin details: windows, stairs, furniture, hatches -->
+  <g stroke-width="2.4">
+    <path d="M330 52 V68 M380 52 V68 M330 56 H380 M330 64 H380"/>
+    <path d="M852 300 H868 M852 350 H868 M856 300 V350 M864 300 V350"/>
+    <!-- stairs -->
+    <path d="M440 560 H500 V820 H440 Z M440 586 H500 M440 612 H500 M440 638 H500 M440 664 H500 M440 690 H500 M440 716 H500 M440 742 H500 M440 768 H500 M440 794 H500"/>
+    <path d="M470 560 V820"/>
+    <!-- tables / crates -->
+    <rect x="90" y="110" width="110" height="60"/>
+    <rect x="250" y="120" width="40" height="40"/>
+    <rect x="300" y="120" width="40" height="40"/>
+    <rect x="660" y="110" width="150" height="80"/>
+    <rect x="690" y="420" width="120" height="120"/>
+    <path d="M690 420 L810 540 M810 420 L690 540"/>
+    <rect x="90" y="330" width="60" height="140"/>
+    <rect x="200" y="330" width="160" height="50"/>
+    <rect x="350" y="740" width="60" height="60"/>
+    <rect x="80" y="730" width="160" height="70"/>
+    <circle cx="580" cy="400" r="26"/>
+    <circle cx="740" cy="740" r="30"/>
+    <!-- pillars -->
+    <rect x="560" y="140" width="20" height="20"/>
+    <rect x="560" y="260" width="20" height="20"/>
+    <rect x="200" y="600" width="20" height="20"/>
+    <!-- door swings -->
+    <path d="M170 260 A50 50 0 0 1 220 210"/>
+    <path d="M420 380 A50 50 0 0 0 470 430"/>
+    <path d="M700 330 A50 50 0 0 1 750 280"/>
+    <path d="M250 520 A50 50 0 0 1 300 470"/>
+    <path d="M700 640 A50 50 0 0 0 750 690"/>
+    <path d="M300 680 A50 50 0 0 1 350 730"/>
+  </g>
+  <!-- hatched zone -->
+  <g stroke-width="1.4" opacity=".7">
+    <path d="M640 250 L700 190 M660 270 L740 190 M680 290 L780 190 M700 310 L820 190 M730 320 L850 200 M770 320 L850 240 M810 320 L850 280"/>
+  </g>
+  <!-- dashed sightlines -->
+  <g stroke-width="1.6" stroke-dasharray="8 10" opacity=".8">
+    <path d="M40 440 H520"/>
+    <path d="M620 470 H860"/>
+    <path d="M360 260 V520"/>
+  </g>
+</svg>
