@@ -79,9 +79,15 @@ a{color:inherit;text-decoration:none}
 .gbar{position:absolute;top:0;left:0;right:0;z-index:40;height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(14px,2vw,28px);background:linear-gradient(180deg,rgba(6,6,7,.92),rgba(12,12,13,.78));border-bottom:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .gb-l,.gb-r{display:flex;align-items:center;gap:clamp(10px,1.3vw,18px);height:100%}
 .xmk{display:inline-block;fill:var(--red-hi)}
-.gb-logo{display:inline-flex;align-items:center;font-family:var(--title);font-weight:800;font-size:19px;letter-spacing:.01em;color:#fff;text-decoration:none;margin-right:6px}
-.gb-logo .xmk{width:1.15em;height:1.15em;margin:0 -.12em;filter:drop-shadow(0 0 6px rgba(240,26,12,.6));transition:transform .4s var(--ease)}
-.gb-logo:hover .xmk{transform:rotate(90deg) scale(1.1)}
+.gb-logo{display:inline-flex;align-items:center;text-decoration:none;margin-right:6px}
+.gb-logo svg{display:block;height:44px;width:auto;overflow:visible}
+.gb-logo .w{fill:#fff}
+.gb-logo .x{fill:var(--red-hi);filter:drop-shadow(0 0 6px rgba(240,26,12,.5));transition:filter .3s}
+.x1,.x2{transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.gb-logo:hover .x{filter:drop-shadow(0 0 10px rgba(240,26,12,.9))}
+.gb-logo:hover .x1,.ag-id:hover .ag-badge .x1{transform:translate(-22px,-14px)}
+.gb-logo:hover .x2,.ag-id:hover .ag-badge .x2{transform:translate(22px,14px)}
+@media (prefers-reduced-motion:reduce){.x1,.x2{transition:none}}
 .gb-key{flex:none;padding:2px 5px;font:700 10px/1.2 var(--mono);color:#fff;background:none;border:1.5px solid rgba(255,255,255,.75);border-radius:6px 6px 9px 9px;cursor:pointer;transition:background .2s,color .2s}
 .gb-key:hover,.gb-key:focus-visible{background:#fff;color:#000;outline:none}
 .gbar ul{display:flex;height:100%;gap:clamp(16px,2.2vw,36px);list-style:none;margin:0;padding:0}
@@ -132,7 +138,7 @@ a{color:inherit;text-decoration:none}
 .gb-tip:hover::after,.gb-tip:focus-visible::after,[data-tip]:not(.gb-tip):hover::after,[data-tip]:not(.gb-tip):focus-visible::after{opacity:1;transform:none}
 .gb-gear.gb-tip::after{left:auto;right:0;translate:0}
 @media (max-width:1180px){.gbar ul,.gb-key{display:none}}
-@media (max-width:640px){.gb-sq,.gb-lv,.gb-sep{display:none}.gb-logo{font-size:16px}.gb-drop{right:8px;width:min(300px,calc(100vw - 16px))}}
+@media (max-width:640px){.gb-sq,.gb-lv,.gb-sep{display:none}.gb-logo svg{height:38px}.gb-drop{right:8px;width:min(300px,calc(100vw - 16px))}}
 
 /* ================= DOCK ================= */
 .dock{position:fixed;left:50%;bottom:20px;z-index:60;transform:translate(-50%,150%);opacity:0;transition:transform .7s var(--ease),opacity .5s;pointer-events:none;max-width:calc(100vw - 24px)}
@@ -224,8 +230,7 @@ section{position:relative;overflow-x:clip}
 .ag-back>i{position:absolute;left:50%;bottom:-9px;translate:-50% 0;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font:800 9px var(--mono);font-style:normal;color:#000;background:#fff}
 .ag-back:hover{background:var(--red)}
 .ag-badge{flex:none;width:clamp(54px,4.2vw,66px);aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(160deg,#e01208,#9d0600);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 6px 18px rgba(214,10,0,.35)}
-.ag-badge .xmk{width:72%;height:72%;fill:#fff;transition:transform .5s var(--ease)}
-.ag-id:hover .ag-badge .xmk{transform:rotate(-90deg)}
+.ag-badge .xmk{width:72%;height:72%;fill:#fff}
 .ag-crumb{margin:0;font-family:var(--title);font-weight:800;font-size:15px;text-transform:uppercase;color:#fff}
 .ag-crumb i{font-style:normal;color:var(--mute);margin:0 .3em}
 .hero h1{margin:2px 0 0;font-size:clamp(38px,4vw,66px);line-height:.95;white-space:nowrap;text-shadow:0 0 30px rgba(255,255,255,.12)}
@@ -440,26 +445,12 @@ section{position:relative;overflow-x:clip}
 .foot-bar a:hover{color:#fff}
 /* RODAPÉ — fim de partida: vitória, placar e convite de esquadrão */
 .ft-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ft-bg img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(22px) brightness(.5) saturate(1.15)}
+.ft-bg img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(7px) brightness(.55) saturate(1.1)}
 .ft-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(14,13,13,.55) 22%,rgba(14,13,13,.7) 60%,var(--bg-deep) 100%)}
 .ft-win{text-align:center}
 .ft-k{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .ft-k i{font-style:normal;color:var(--red-hi);margin:0 .5em}
 .foot h2.ft-h{margin:clamp(12px,1.6vw,20px) 0 0;font-size:clamp(38px,5vw,84px)}
-.ft-logo{display:block;margin:clamp(30px,4vw,60px) auto 0;width:min(100%,1040px)}
-.ft-logo svg{display:block;width:100%;height:auto;overflow:visible}
-.ft-logo .w{fill:#fff;opacity:0;transform:translateY(6%);transition:opacity .8s .25s,transform 1s .25s var(--ease)}
-.ft-logo .x{fill:var(--red-hi);filter:drop-shadow(0 0 0 rgba(240,26,12,0));transition:filter .4s}
-.ft-logo .x1,.ft-logo .x2{transform-box:fill-box;transition:transform .9s var(--ease),opacity .5s}
-.ft-logo .x1{transform-origin:100% 100%;transform:translate(-30%,-30%) scale(.2);opacity:0}
-.ft-logo .x2{transform-origin:0 0;transform:translate(30%,30%) scale(.2);opacity:0}
-.ft-logo.in .w{opacity:1;transform:none}
-.ft-logo.in .x1,.ft-logo.in .x2{transform:none;opacity:1}
-.ft-logo:hover .x{filter:drop-shadow(0 0 18px rgba(240,26,12,.7))}
-.ft-logo:hover .x1{transform:translate(-2%,-2%)}
-.ft-logo:hover .x2{transform:translate(2%,2%)}
-.ft-logo:focus-visible{outline:2px solid #fff;outline-offset:8px}
-.ft-sqk em{flex:1;margin-left:14px;font-family:var(--mono);font-style:normal;font-weight:400;font-size:10.5px;letter-spacing:.14em;color:var(--mute)}
 .ft-slot.lg{perspective:600px;overflow:hidden}
 .ft-slot.lg img{transition:transform .35s var(--ease),opacity .35s}
 .ft-slot.lg.out img{transform:rotateX(90deg);opacity:0}
@@ -518,8 +509,8 @@ section{position:relative;overflow-x:clip}
   .ft-slots{grid-template-columns:1fr 1fr 1fr}.ft-slot.me{grid-column:1/-1}.ft-slot.open{grid-column:1/-1}
   .ft-slot{min-height:88px}.ft-slot.open button{min-height:88px}
 }
-@media (max-width:600px){.ft-sqk em{display:none}.ft-slots{grid-template-columns:1fr 1fr 1fr}.ft-slot.lg{padding:10px 6px}.ft-slot.lg span{font-size:9px;letter-spacing:.08em}.foot .foot-cols{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.ft-slot.open{animation:none}.ft-logo .w,.ft-logo .x1,.ft-logo .x2{transition:none}}
+@media (max-width:600px){.ft-slots{grid-template-columns:1fr 1fr 1fr}.ft-slot.lg{padding:10px 6px}.ft-slot.lg span{font-size:9px;letter-spacing:.08em}.foot .foot-cols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.ft-slot.open{animation:none}}
 
 /* ESPAÇOS PARA FOTO — trocar cada .ph por <img src="..."> com o mesmo tamanho */
 .ph{position:relative;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;border-radius:16px;
@@ -670,7 +661,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
 <!-- ================= TOP HEADER ================= -->
 <header class="top gbar" id="gbar">
   <div class="gb-l">
-    <a href="#top" class="gb-logo" aria-label="LuixGod — início">LUI<svg class="xmk" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 2L58 46 98 98 42 56z"/><path d="M84 28L56 58 18 80 46 49z"/></svg>GOD</a>
+    <a href="#top" class="gb-logo" aria-label="LuixGod — início"><svg viewBox="150 372 696 256" aria-hidden="true"><g class="w"><path d="M713.51,468.48c-6.26-2.58-14.43-5.08-21.81-5.35-16.51-.59-32.36-.59-48.84.07-7.8.31-16.07,2.95-22.7,5.95-12.71,5.77-16.73,17.4-16.94,30.45-.24,15.07,6.3,28.44,21.71,33.24,15.24,4.74,31.64,4.44,48.01,4.54,13.38.08,26.67-.42,39.32-5.33,14.74-5.72,19.4-18.35,19.32-32.51-.07-13.46-4.56-25.47-18.07-31.06ZM693.31,521.11c-16.88,2.15-34.4,1.8-50.6.31-12.28-1.13-18.71-10.72-18.52-21.89.18-10.59,6.3-19.53,17.96-20.9,16.31-1.9,33.84-1.88,50.26-.07,11.66,1.29,18.48,10.14,18.52,21.05.03,10.32-5.59,19.96-17.62,21.5Z"/><path d="M811.71,464.39h-70.64v70.94s70.85-.29,70.85-.29c16.31-.07,28.11-13.62,30.54-29.42,2.83-21.15-10.12-38.83-30.75-41.23ZM821.45,503.52c-1.51,9.28-7.87,16.74-16.87,16.76l-42.53.09-.04-40.77c14.85-.25,28.79-.53,43.52.16,11.3.52,17.67,13.04,15.92,23.76Z"/><path d="M572.42,508.59l-27.05-.38v-11.01s48.51-.1,48.51-.1l.04,37.75h-10.4s-1.9-9.13-1.9-9.13c-6.29,2.83-11.98,8.23-18.39,8.91-12.14,1.29-27.33,1.85-39.35.2-12.76-1.75-25.73-11.7-28.27-24.63-1.38-7.06-1.42-15.99-.14-22.86,2.34-12.6,14.82-20.11,26.29-22.62,19.56-4.27,68.3-4.35,71.25,22.65l-20.86.17c-8.68-12.34-41.77-13.01-51.7-2.57-6.26,6.58-6.99,18.93-2.33,27.1,6.7,11.74,27.2,10.53,38.61,9.44,6.11-3.27,12.45-3.02,15.68-12.92Z"/><path d="M376.33,464.31l-.1,39.02c-.07,26.08-23.37,33.28-45.14,33.54l-34.68.42c-20.73.25-48.68-6.15-48.69-31.66l-.02-41,21.03-.02-.17,36.3c-.05,10.7,7.19,18.73,18.42,19.62,16.38,1.31,32.91,1.32,49.58.16,10.05-.7,18.41-8.99,18.49-19.06l.29-36.99,21-.33Z"/><polygon points="243.48 519.93 243.72 534.47 155.77 535.44 155.74 464.63 176.81 464.39 176.85 519.9 243.48 519.93"/><polygon points="411.67 535.59 389.75 534.87 389.87 464.44 411.38 464.43 411.67 535.59"/></g><g class="x"><g class="x1"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/></g><g class="x2"><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></g></svg></a>
     <button class="gb-key" type="button" data-step="-1" aria-label="Seção anterior">LB</button>
     <nav aria-label="Seções (topo)">
       <ul>
@@ -726,12 +717,12 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
 <!-- ================= HERO ================= -->
 <div class="breach" id="breach" aria-hidden="true"><svg class="br-charge" viewBox="0 0 400 260"><rect x="10" y="10" width="380" height="240" rx="6"/><path d="M10 130H390M200 10V250"/></svg><span class="br-k">Armando carga</span></div>
 <section class="hero" id="hero" data-sec="top" data-label="Capa">
-  <div class="ag-bg" id="agBg" aria-hidden="true"><img src="img/galpao.jpg" alt="" class="ag-photo" width="1920" height="1080" decoding="async" fetchpriority="high"><svg class="ag-emb" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 2L58 46 98 98 42 56z"/><path d="M84 28L56 58 18 80 46 49z"/></svg></div>
+  <div class="ag-bg" id="agBg" aria-hidden="true"><img src="img/galpao.jpg" alt="" class="ag-photo" width="1920" height="1080" decoding="async" fetchpriority="high"><svg class="ag-emb" viewBox="240 274 444 452" aria-hidden="true"><g class="x1"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/></g><g class="x2"><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></svg></div>
   <div class="ag">
     <div class="ag-l">
       <div class="ag-id rv">
         <a href="#sobre" class="ag-back gb-tip" data-tip="Sobre o LuixGod" aria-label="Ir para Sobre"><svg viewBox="0 0 24 40"><path d="M18 4L4 20l14 16"/></svg><i>B</i></a>
-        <span class="ag-badge" aria-hidden="true"><svg class="xmk" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 2L58 46 98 98 42 56z"/><path d="M84 28L56 58 18 80 46 49z"/></svg></span>
+        <span class="ag-badge" aria-hidden="true"><svg class="xmk" viewBox="240 274 444 452" aria-hidden="true"><g class="x1"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/></g><g class="x2"><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></svg></span>
         <div>
           <p class="ag-crumb">Agentes <i>/</i> Atacantes</p>
           <h1 class="disp chars" id="h1" aria-label="LuixGod"><span class="w">LUIXGOD</span></h1>
@@ -1013,7 +1004,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
       </ul>
     </div>
     <div class="ft-sq rv">
-      <p class="ft-sqk"><span>Esquadrão</span><em>Aliados em rodízio · 6 marcas</em><b>4/5</b></p>
+      <p class="ft-sqk"><span>Esquadrão</span><b>4/5</b></p>
       <ol class="ft-slots" id="ftSlots">
         <li class="ft-slot me"><img src="img/avatar.webp" alt="" width="128" height="128" loading="lazy"><div><b>LuixGod</b><span>Criador · Nível 70</span></div><i class="ft-mvp">MVP</i></li>
         <li class="ft-slot lg"><img src="img/logos/ubisoft-creators.png" alt="Ubisoft Creators Program" width="428" height="200" loading="lazy"><span>Aliado</span><i class="ft-tick" aria-hidden="true"></i></li>
@@ -1022,7 +1013,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
         <li class="ft-slot open"><button type="button" id="ftJoin" aria-expanded="false" aria-controls="ftInv"><i aria-hidden="true">+</i><b>Sua marca aqui</b><span>Vaga aberta</span></button></li>
       </ol>
       <div class="ft-inv" id="ftInv" hidden>
-        <span class="ft-badge" aria-hidden="true"><svg class="xmk" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 2L58 46 98 98 42 56z"/><path d="M84 28L56 58 18 80 46 49z"/></svg></span>
+        <span class="ft-badge" aria-hidden="true"><svg class="xmk" viewBox="240 274 444 452" aria-hidden="true"><g class="x1"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/></g><g class="x2"><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></svg></span>
         <div class="ft-invt"><p class="ft-invk">Convite de esquadrão</p><p class="ft-invh"><b>LuixGod</b> convidou sua marca para o time</p></div>
         <div class="ft-invb">
           <a class="ag-btn red" href="https://wa.me/5519981983071" target="_blank" rel="noopener"><i class="k">A</i>Aceitar convite</a>
@@ -1060,7 +1051,6 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
         </div>
       </div>
     </div>
-    <a class="ft-logo" href="#top" aria-label="LuixGod — voltar ao lobby"><svg viewBox="150 279 696 444" aria-hidden="true"><g class="w"><path d="M713.51,468.48c-6.26-2.58-14.43-5.08-21.81-5.35-16.51-.59-32.36-.59-48.84.07-7.8.31-16.07,2.95-22.7,5.95-12.71,5.77-16.73,17.4-16.94,30.45-.24,15.07,6.3,28.44,21.71,33.24,15.24,4.74,31.64,4.44,48.01,4.54,13.38.08,26.67-.42,39.32-5.33,14.74-5.72,19.4-18.35,19.32-32.51-.07-13.46-4.56-25.47-18.07-31.06ZM693.31,521.11c-16.88,2.15-34.4,1.8-50.6.31-12.28-1.13-18.71-10.72-18.52-21.89.18-10.59,6.3-19.53,17.96-20.9,16.31-1.9,33.84-1.88,50.26-.07,11.66,1.29,18.48,10.14,18.52,21.05.03,10.32-5.59,19.96-17.62,21.5Z"/><path d="M811.71,464.39h-70.64v70.94s70.85-.29,70.85-.29c16.31-.07,28.11-13.62,30.54-29.42,2.83-21.15-10.12-38.83-30.75-41.23ZM821.45,503.52c-1.51,9.28-7.87,16.74-16.87,16.76l-42.53.09-.04-40.77c14.85-.25,28.79-.53,43.52.16,11.3.52,17.67,13.04,15.92,23.76Z"/><path d="M572.42,508.59l-27.05-.38v-11.01s48.51-.1,48.51-.1l.04,37.75h-10.4s-1.9-9.13-1.9-9.13c-6.29,2.83-11.98,8.23-18.39,8.91-12.14,1.29-27.33,1.85-39.35.2-12.76-1.75-25.73-11.7-28.27-24.63-1.38-7.06-1.42-15.99-.14-22.86,2.34-12.6,14.82-20.11,26.29-22.62,19.56-4.27,68.3-4.35,71.25,22.65l-20.86.17c-8.68-12.34-41.77-13.01-51.7-2.57-6.26,6.58-6.99,18.93-2.33,27.1,6.7,11.74,27.2,10.53,38.61,9.44,6.11-3.27,12.45-3.02,15.68-12.92Z"/><path d="M376.33,464.31l-.1,39.02c-.07,26.08-23.37,33.28-45.14,33.54l-34.68.42c-20.73.25-48.68-6.15-48.69-31.66l-.02-41,21.03-.02-.17,36.3c-.05,10.7,7.19,18.73,18.42,19.62,16.38,1.31,32.91,1.32,49.58.16,10.05-.7,18.41-8.99,18.49-19.06l.29-36.99,21-.33Z"/><polygon points="243.48 519.93 243.72 534.47 155.77 535.44 155.74 464.63 176.81 464.39 176.85 519.9 243.48 519.93"/><polygon points="411.67 535.59 389.75 534.87 389.87 464.44 411.38 464.43 411.67 535.59"/></g><g class="x"><g class="x1"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/></g><g class="x2"><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></g></svg></a>
     <div class="dock-slot" id="dockslot"></div>
     <div class="foot-bar">
       <span>© 2026 Luis “LuixGod” Pirola</span>
@@ -1132,8 +1122,6 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
   }
   /* rodapé: tela de vitória e convite de esquadrão */
   const ftJoin=$('#ftJoin'),ftInv=$('#ftInv');
-  const ftLogo=$('.ft-logo');
-  if(ftLogo){new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){ftLogo.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(ftLogo)}
   /* aliados em rodízio: 3 vagas passam por todas as marcas parceiras */
   const ftSlots=$('#ftSlots');
   if(ftSlots&&!reduce){
