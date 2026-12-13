@@ -477,6 +477,7 @@ section{position:relative;overflow-x:clip}
 .squad::after{content:"";position:absolute;right:22px;top:22px;width:120px;height:10px;background:repeating-linear-gradient(-45deg,var(--red-hi) 0 6px,transparent 6px 12px);opacity:.8}
 .squad-ph{position:relative;aspect-ratio:4/3}
 .squad-ph .ph{border-radius:14px}
+.squad-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
 .lock{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9px;background:rgba(10,10,10,.75);box-shadow:inset 0 0 0 1px rgba(240,26,12,.6);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .lock svg{width:14px;height:14px;fill:none;stroke:var(--red-hi);stroke-width:2.2}
 .squad-tx{padding:clamp(4px,1vw,14px) clamp(4px,2vw,28px) clamp(4px,1vw,14px) 0}
@@ -859,9 +860,9 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
     </div>
     <div class="more rv"><a class="btn ghost" href="https://instagram.com/luixgod" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Ver todo o conteúdo no Instagram <span class="chev"><b></b><b></b><b></b></span></a></div>
 
-    <!-- COMUNIDADE (só subs da Twitch) — troque o .ph por <img src="img/comunidade.jpg" alt="..."> -->
+    <!-- COMUNIDADE (só subs da Twitch) -->
     <div class="squad rv">
-      <div class="squad-ph"><div class="ph fill" role="img" aria-label="Espaço reservado para imagem da comunidade"><span><b>Foto · Comunidade</b><small>img/comunidade.jpg · 1200×900</small></span></div><span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Acesso restrito · só subs</span></div>
+      <div class="squad-ph"><img src="img/comunidade.jpg" alt="Logo LuixGod sobre fundo vermelho e preto" width="1280" height="720" loading="lazy" decoding="async"><span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Acesso restrito · só subs</span></div>
       <div class="squad-tx">
         <span class="lbl">Comunidade <i>◆</i> Twitch</span>
         <h3>A tropa <em>do LuixGod</em></h3>
