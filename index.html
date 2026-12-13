@@ -581,14 +581,28 @@ body.end .secnum,body.end .totop{opacity:0;transform:translateY(20px);pointer-ev
 /* entrada: breach */
 .breach{position:fixed;inset:0;z-index:200;pointer-events:auto;display:grid;place-items:center;cursor:pointer}
 .breach .pl{position:absolute;background:linear-gradient(135deg,#232020,#151313);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 40px rgba(0,0,0,.5);will-change:transform,opacity}
-.br-charge{position:relative;z-index:2;width:min(44vw,360px);fill:none;stroke:var(--red-hi);stroke-width:4;stroke-dasharray:1400;stroke-dashoffset:1400;filter:drop-shadow(0 0 12px rgba(240,26,12,.8));animation:brDraw .7s .15s var(--ease) forwards,brBlink .18s .9s 3 steps(1)}
-.br-charge path{stroke-width:2;opacity:.6}
-.br-k{position:absolute;z-index:2;top:calc(50% + min(16vw,140px));font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.8}
-@keyframes brDraw{to{stroke-dashoffset:0}}
-@keyframes brBlink{50%{opacity:.15}}
 .breach::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff 0,#ff5a3c 25%,rgba(214,10,0,.6) 50%,transparent 75%);opacity:0}
 .breach.boom::after{animation:brFlash .7s ease-out forwards}
-.breach.boom .br-charge,.breach.boom .br-k{opacity:0;transition:opacity .1s}
+.bl{position:relative;z-index:2;width:min(78vw,560px);display:flex;flex-direction:column;align-items:center}
+.bl-logo{display:block;width:100%;height:auto;overflow:visible}
+.bl-l,.bl-r{fill:#fff}
+.bl-x{fill:var(--red-hi);filter:drop-shadow(0 0 14px rgba(240,26,12,.75))}
+.bl-x1{animation:blX1 .5s .1s cubic-bezier(.15,.9,.25,1) both}
+.bl-x2{animation:blX2 .5s .1s cubic-bezier(.15,.9,.25,1) both}
+@keyframes blX1{from{transform:translate(-340px,-280px);opacity:0}}
+@keyframes blX2{from{transform:translate(340px,280px);opacity:0}}
+.bl-l{animation:blL .55s .55s cubic-bezier(.2,.9,.2,1) both}
+.bl-r{animation:blR .55s .55s cubic-bezier(.2,.9,.2,1) both}
+@keyframes blL{from{transform:translateX(150px);opacity:0;clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes blR{from{transform:translateX(-150px);opacity:0;clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.bl-spark{fill:#fff3ee;transform-box:fill-box;transform-origin:center;opacity:0;filter:blur(6px);animation:blSpark .45s .5s ease-out both}
+@keyframes blSpark{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(3.2)}}
+.bl-bar{width:min(62vw,300px);height:2px;margin-top:clamp(22px,4vw,36px);background:rgba(255,255,255,.12);overflow:hidden}
+.bl-bar i{display:block;height:100%;width:0;background:var(--red-hi);box-shadow:0 0 10px var(--red-hi);animation:blBar 1.35s .25s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes blBar{to{width:100%}}
+.bl-k{display:flex;justify-content:space-between;gap:24px;width:min(62vw,300px);margin:10px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.bl-k b{font-weight:400;color:#fff}
+.breach.boom .bl{transform:scale(1.25);opacity:0;filter:blur(4px);transition:transform .5s cubic-bezier(.3,0,.2,1),opacity .35s,filter .4s}
 @keyframes brFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 .hero.shake .ag-bg,.hero.shake .ag{animation:brShake .45s}
 @keyframes brShake{20%{transform:translate(8px,-6px)}40%{transform:translate(-7px,5px)}60%{transform:translate(5px,3px)}80%{transform:translate(-3px,-2px)}}
@@ -715,7 +729,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
 <main id="top">
 
 <!-- ================= HERO ================= -->
-<div class="breach" id="breach" aria-hidden="true"><svg class="br-charge" viewBox="0 0 400 260"><rect x="10" y="10" width="380" height="240" rx="6"/><path d="M10 130H390M200 10V250"/></svg><span class="br-k">Armando carga</span></div>
+<div class="breach" id="breach" aria-hidden="true"><div class="bl"><svg class="bl-logo" viewBox="150 279 696 444"><g class="bl-l"><path d="M376.33,464.31l-.1,39.02c-.07,26.08-23.37,33.28-45.14,33.54l-34.68.42c-20.73.25-48.68-6.15-48.69-31.66l-.02-41,21.03-.02-.17,36.3c-.05,10.7,7.19,18.73,18.42,19.62,16.38,1.31,32.91,1.32,49.58.16,10.05-.7,18.41-8.99,18.49-19.06l.29-36.99,21-.33Z"/><polygon points="243.48 519.93 243.72 534.47 155.77 535.44 155.74 464.63 176.81 464.39 176.85 519.9 243.48 519.93"/><polygon points="411.67 535.59 389.75 534.87 389.87 464.44 411.38 464.43 411.67 535.59"/></g><g class="bl-r"><path d="M713.51,468.48c-6.26-2.58-14.43-5.08-21.81-5.35-16.51-.59-32.36-.59-48.84.07-7.8.31-16.07,2.95-22.7,5.95-12.71,5.77-16.73,17.4-16.94,30.45-.24,15.07,6.3,28.44,21.71,33.24,15.24,4.74,31.64,4.44,48.01,4.54,13.38.08,26.67-.42,39.32-5.33,14.74-5.72,19.4-18.35,19.32-32.51-.07-13.46-4.56-25.47-18.07-31.06ZM693.31,521.11c-16.88,2.15-34.4,1.8-50.6.31-12.28-1.13-18.71-10.72-18.52-21.89.18-10.59,6.3-19.53,17.96-20.9,16.31-1.9,33.84-1.88,50.26-.07,11.66,1.29,18.48,10.14,18.52,21.05.03,10.32-5.59,19.96-17.62,21.5Z"/><path d="M811.71,464.39h-70.64v70.94s70.85-.29,70.85-.29c16.31-.07,28.11-13.62,30.54-29.42,2.83-21.15-10.12-38.83-30.75-41.23ZM821.45,503.52c-1.51,9.28-7.87,16.74-16.87,16.76l-42.53.09-.04-40.77c14.85-.25,28.79-.53,43.52.16,11.3.52,17.67,13.04,15.92,23.76Z"/><path d="M572.42,508.59l-27.05-.38v-11.01s48.51-.1,48.51-.1l.04,37.75h-10.4s-1.9-9.13-1.9-9.13c-6.29,2.83-11.98,8.23-18.39,8.91-12.14,1.29-27.33,1.85-39.35.2-12.76-1.75-25.73-11.7-28.27-24.63-1.38-7.06-1.42-15.99-.14-22.86,2.34-12.6,14.82-20.11,26.29-22.62,19.56-4.27,68.3-4.35,71.25,22.65l-20.86.17c-8.68-12.34-41.77-13.01-51.7-2.57-6.26,6.58-6.99,18.93-2.33,27.1,6.7,11.74,27.2,10.53,38.61,9.44,6.11-3.27,12.45-3.02,15.68-12.92Z"/></g><g class="bl-x"><g class="bl-x1"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/></g><g class="bl-x2"><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></g><circle class="bl-spark" cx="462" cy="500" r="30"/></svg><div class="bl-bar"><i></i></div><p class="bl-k"><span>Carregando mídia kit</span><b id="blPct">0%</b></p></div></div>
 <section class="hero" id="hero" data-sec="top" data-label="Capa">
   <div class="ag-bg" id="agBg" aria-hidden="true"><img src="img/galpao.jpg" alt="" class="ag-photo" width="1920" height="1080" decoding="async" fetchpriority="high"><svg class="ag-emb" viewBox="240 274 444 452" aria-hidden="true"><g class="x1"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/></g><g class="x2"><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></svg></div>
   <div class="ag">
@@ -1074,12 +1088,13 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
     document.documentElement.style.overflow='hidden';
     const C=innerWidth<700?3:5,R=innerWidth<700?5:4,pls=[];
     for(let r=0;r<R;r++)for(let c=0;c<C;c++){const p=document.createElement('i');p.className='pl';p.style.cssText=`left:${c/C*100}%;top:${r/R*100}%;width:${100/C+.1}%;height:${100/R+.1}%`;br.prepend(p);pls.push([p,(c+.5)/C-.5,(r+.5)/R-.5])}
-    goDelay=1150;let done=false;
+    goDelay=1750;let done=false;
+    const pct=$('#blPct'),t0=performance.now()+250;(function cnt(n){const p=Math.max(0,Math.min(1,(n-t0)/1350));if(pct)pct.textContent=Math.round(p*p*(3-2*p)*100)+'%';if(p<1&&!done)requestAnimationFrame(cnt)})(t0);
     const blow=()=>{if(done)return;done=true;br.classList.add('boom');const h=$('#hero');h.classList.add('shake');setTimeout(()=>h.classList.remove('shake'),500);
       pls.forEach(([p,dx,dy])=>{const k=900+Math.random()*500,rz=(Math.random()-.5)*70,rx=(Math.random()-.5)*80;
         p.animate([{transform:'none',opacity:1},{transform:`translate3d(${dx*k}px,${dy*k}px,300px) rotateX(${rx}deg) rotateZ(${rz}deg) scale(1.15)`,opacity:0}],{duration:850+Math.random()*250,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})});
       setTimeout(()=>{br.remove();document.documentElement.style.overflow=''},1250)};
-    const t1=setTimeout(blow,1150);br.addEventListener('click',()=>{clearTimeout(t1);goDelay=0;blow()});
+    const t1=setTimeout(blow,1750);br.addEventListener('click',()=>{clearTimeout(t1);goDelay=0;blow()});
   }
   /* barra do jogo: moedas contam, carteira abre, LB/RB trocam de seção */
   const fmt=n=>Math.round(n).toLocaleString('pt-BR');
