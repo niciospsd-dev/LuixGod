@@ -438,6 +438,76 @@ section{position:relative;overflow-x:clip}
 .foot-name{margin-top:clamp(40px,6vw,90px);font-weight:900;font-size:18cqi;line-height:.78;letter-spacing:-.02em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);user-select:none;white-space:nowrap}
 .foot-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:clamp(18px,2vw,28px);padding-top:18px;border-top:1px solid var(--line);font-weight:700;font-size:13px;text-transform:uppercase;color:var(--mute)}
 .foot-bar a:hover{color:#fff}
+/* RODAPÉ — fim de partida: vitória, placar e convite de esquadrão */
+.ft-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ft-bg img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(6px) brightness(.55) saturate(1.1)}
+.ft-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(14,13,13,.55) 22%,rgba(14,13,13,.7) 60%,var(--bg-deep) 100%)}
+.ft-win{text-align:center}
+.ft-k{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.ft-k i{font-style:normal;color:var(--red-hi);margin:0 .5em}
+.ft-banner{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,30px);margin:clamp(14px,2vw,22px) auto 0}
+.ft-banner b{font-family:var(--title);font-weight:800;font-style:italic;font-size:clamp(64px,13cqi,210px);line-height:.85;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 0 40px rgba(240,26,12,.55),0 6px 0 var(--red);opacity:0;transform:scale(1.35);filter:blur(10px);transition:opacity .5s .15s,transform .8s .15s cubic-bezier(.2,1.4,.3,1),filter .6s .15s}
+.ft-banner i{flex:1;max-width:340px;height:clamp(8px,1vw,14px);background:linear-gradient(90deg,transparent,var(--red-hi));transform:skewX(-30deg) scaleX(0);transform-origin:right;transition:transform .7s .45s var(--ease)}
+.ft-banner i:last-child{background:linear-gradient(270deg,transparent,var(--red-hi));transform-origin:left}
+.ft-win.won .ft-banner b{opacity:1;transform:none;filter:none}
+.ft-win.won .ft-banner i{transform:skewX(-30deg) scaleX(1)}
+.ft-banner::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55),rgba(240,26,12,.35) 40%,transparent 70%);opacity:0}
+.ft-win.won .ft-banner::after{animation:ftFlash .9s ease-out}
+@keyframes ftFlash{10%{opacity:1}100%{opacity:0}}
+.foot h2.ft-h{margin:clamp(10px,1.4vw,18px) 0 0;font-size:clamp(26px,3vw,48px)}
+.ft-score{list-style:none;margin:clamp(26px,3vw,40px) auto 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;background:rgba(10,10,11,.62);border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--red-hi);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ft-score li{display:flex;flex-direction:column;gap:4px;padding:16px 12px;border-left:1px solid rgba(255,255,255,.1);transition:background .25s}
+.ft-score li:first-child{border-left:0}
+.ft-score li:hover{background:rgba(240,26,12,.12)}
+.ft-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ft-score b{font-family:var(--title);font-weight:800;font-size:clamp(22px,2.2vw,34px);color:#fff}
+.ft-score b span{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+.ft-sq{max-width:1100px;margin:clamp(40px,5vw,70px) auto 0}
+.ft-sqk{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-family:var(--title);font-weight:800;font-size:15px;text-transform:uppercase}
+.ft-sqk b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--mute)}
+.ft-slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.5fr repeat(3,1fr) 1.15fr;gap:10px}
+.ft-slot{position:relative;min-height:112px;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;background:rgba(14,14,15,.78);border:1px solid rgba(255,255,255,.16);transition:transform .3s var(--ease),border-color .25s,background .25s}
+.ft-slot:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4)}
+.ft-slot.me{justify-content:flex-start;border-color:var(--red-hi);background:linear-gradient(135deg,rgba(214,10,0,.35),rgba(14,14,15,.85) 60%)}
+.ft-slot.me img{width:62px;height:62px;border:1px solid rgba(255,255,255,.5)}
+.ft-slot.me b{display:block;font-family:var(--title);font-weight:800;font-size:19px;text-transform:uppercase}
+.ft-slot.me div span{font-size:12px;color:#d8d8db}
+.ft-mvp{position:absolute;top:-1px;right:-1px;padding:3px 8px;font:800 10px var(--mono);font-style:normal;letter-spacing:.12em;color:#000;background:#fff}
+.ft-slot.lg{flex-direction:column;gap:10px}
+.ft-slot.lg img{max-width:82%;max-height:46px;width:auto;height:auto;object-fit:contain;transition:transform .3s var(--ease)}
+.ft-slot.lg:hover img{transform:scale(1.06)}
+.ft-slot.lg span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ft-slot.open{padding:0;border:1.5px dashed var(--red-hi);background:rgba(214,10,0,.08);animation:ftPulse 2s ease-in-out infinite}
+@keyframes ftPulse{50%{box-shadow:0 0 0 4px rgba(240,26,12,.15),0 0 30px rgba(240,26,12,.35)}}
+.ft-slot.open button{width:100%;height:100%;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;color:#fff;cursor:pointer;font:inherit}
+.ft-slot.open button>i{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:24px;line-height:1;background:var(--red-hi);box-shadow:0 0 16px var(--red-hi);transition:transform .35s var(--ease)}
+.ft-slot.open button:hover>i,.ft-slot.open button[aria-expanded="true"]>i{transform:rotate(90deg)}
+.ft-slot.open b{font-family:var(--title);font-weight:800;font-size:15px;text-transform:uppercase}
+.ft-slot.open span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi)}
+.ft-slot.open:hover{background:rgba(214,10,0,.18)}
+.ft-slot.open button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ft-inv{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px;padding:16px 18px;background:rgba(14,14,15,.92);border:1px solid rgba(255,255,255,.18);border-left:4px solid var(--red-hi);animation:ftInv .45s var(--ease)}
+@keyframes ftInv{from{opacity:0;transform:translateY(-10px)}}
+.ft-inv[hidden]{display:none}
+.ft-badge{flex:none;width:52px;height:52px;display:grid;place-items:center;background:linear-gradient(160deg,#e01208,#9d0600)}
+.ft-badge .xmk{width:70%;height:70%;fill:#fff}
+.ft-invt{flex:1;min-width:220px}
+.ft-invk{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi)}
+.ft-invh{margin:4px 0 0;font-size:18px;font-weight:600}
+.ft-invh b{font-family:var(--title);font-weight:800;text-transform:uppercase}
+.ft-invb{display:flex;gap:10px;flex-wrap:wrap}
+.foot .foot-top{margin-top:clamp(48px,6vw,90px);grid-template-columns:1fr}
+.foot .foot-cols{grid-template-columns:1.5fr 1fr 1fr}
+.ft-lobby{display:inline-flex;align-items:center;gap:8px}
+.ft-lobby .k{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:800 9px var(--mono);font-style:normal;color:#000;background:#fff;transition:background .2s}
+.ft-lobby:hover .k{background:var(--red-hi);color:#fff}
+@media (max-width:900px){
+  .ft-score{grid-template-columns:1fr 1fr}.ft-score li:nth-child(3){border-left:0}.ft-score li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .ft-slots{grid-template-columns:1fr 1fr 1fr}.ft-slot.me{grid-column:1/-1}.ft-slot.open{grid-column:1/-1}
+  .ft-slot{min-height:88px}.ft-slot.open button{min-height:88px}
+}
+@media (max-width:600px){.ft-slots{grid-template-columns:1fr 1fr 1fr}.ft-slot.lg{padding:10px 6px}.ft-slot.lg span{font-size:9px;letter-spacing:.08em}.foot .foot-cols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.ft-banner b,.ft-banner i{transition:none}.ft-slot.open{animation:none}.ft-win.won .ft-banner::after{animation:none}}
 
 /* ESPAÇOS PARA FOTO — trocar cada .ph por <img src="..."> com o mesmo tamanho */
 .ph{position:relative;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;border-radius:16px;
@@ -918,17 +988,38 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
 
 <!-- ================= RODAPÉ / CONTATO ================= -->
 <footer class="foot" id="contato" data-sec="contato" data-label="Contato">
+  <div class="ft-bg" aria-hidden="true"><img src="img/comunidade.jpg" alt="" width="1280" height="720" loading="lazy"></div>
   <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-cta rv">
-        <span class="lbl">Contato | Parcerias</span>
-        <h2 class="disp bt">Vamos fechar<br><em>uma parceria?</em></h2>
-        <div class="foot-btns">
-          <a class="btn red" href="mailto:contatoluixgod@gmail.com">Enviar e-mail</a>
-          <a class="btn ghost" href="https://wa.me/5519981983071" target="_blank" rel="noopener">WhatsApp</a>
+    <div class="ft-win" id="ftWin">
+      <p class="ft-k rv">Fim de partida <i>◆</i> Mídia kit 2026</p>
+      <div class="ft-banner" aria-hidden="true"><i></i><b>Vitória</b><i></i></div>
+      <h2 class="disp bt ft-h rv">Vamos fechar <em>uma parceria?</em></h2>
+      <ul class="ft-score rv" aria-label="Placar final">
+        <li><span>Seguidores</span><b>+<span data-count="17">17</span>K</b></li>
+        <li><span>Visualizações</span><b>+<span data-count="1.4" data-dec="1">1,4</span>M</b></li>
+        <li><span>Contas alcançadas</span><b>+<span data-count="418.5" data-dec="1">418,5</span>K</b></li>
+        <li><span>Interações</span><b>+<span data-count="170.6" data-dec="1">170,6</span>K</b></li>
+      </ul>
+    </div>
+    <div class="ft-sq rv">
+      <p class="ft-sqk"><span>Esquadrão</span><b>4/5</b></p>
+      <ol class="ft-slots">
+        <li class="ft-slot me"><img src="img/avatar.webp" alt="" width="128" height="128" loading="lazy"><div><b>LuixGod</b><span>Criador · Nível 70</span></div><i class="ft-mvp">MVP</i></li>
+        <li class="ft-slot lg"><img src="img/logos/ubisoft-creators.png" alt="Ubisoft Creators Program" width="428" height="200" loading="lazy"><span>Aliado</span></li>
+        <li class="ft-slot lg"><img src="img/logos/r6-esports-br.png" alt="R6 Esports BR Creator" width="581" height="240" loading="lazy"><span>Aliado</span></li>
+        <li class="ft-slot lg"><img src="img/logos/titorion.png" alt="Titorion" width="477" height="174" loading="lazy"><span>Aliado</span></li>
+        <li class="ft-slot open"><button type="button" id="ftJoin" aria-expanded="false" aria-controls="ftInv"><i aria-hidden="true">+</i><b>Sua marca aqui</b><span>Vaga aberta</span></button></li>
+      </ol>
+      <div class="ft-inv" id="ftInv" hidden>
+        <span class="ft-badge" aria-hidden="true"><svg class="xmk" viewBox="0 0 100 100" aria-hidden="true"><path d="M2 2L58 46 98 98 42 56z"/><path d="M84 28L56 58 18 80 46 49z"/></svg></span>
+        <div class="ft-invt"><p class="ft-invk">Convite de esquadrão</p><p class="ft-invh"><b>LuixGod</b> convidou sua marca para o time</p></div>
+        <div class="ft-invb">
+          <a class="ag-btn red" href="https://wa.me/5519981983071" target="_blank" rel="noopener"><i class="k">A</i>Aceitar convite</a>
+          <a class="ag-btn" href="mailto:contatoluixgod@gmail.com"><i class="k">X</i>Enviar e-mail</a>
         </div>
       </div>
-      <div class="foot-cols rv">
+    </div>
+    <div class="foot-top">      <div class="foot-cols rv">
         <div>
           <span class="lbl">Comercial</span>
           <ul>
@@ -958,12 +1049,11 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
         </div>
       </div>
     </div>
-    <div class="foot-name" aria-hidden="true">LUIXGOD</div>
     <div class="dock-slot" id="dockslot"></div>
     <div class="foot-bar">
       <span>© 2026 Luis “LuixGod” Pirola</span>
       <span>Rainbow Six Siege Content Creator</span>
-      <a href="#hero">Voltar ao topo ↑</a>
+      <a href="#top" class="ft-lobby"><i class="k">B</i>Voltar ao lobby</a>
     </div>
   </div>
 </footer>
@@ -1028,7 +1118,10 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
     document.addEventListener('click',e=>{if(!e.target.closest('.hs'))hs.forEach(x=>x.classList.remove('open'))});
     if(!matchMedia('(hover:hover)').matches)$('.ag-hint').lastChild.textContent='Toque nos pontos do uniforme';
   }
-  /* hero chars */
+  /* rodapé: tela de vitória e convite de esquadrão */
+  const ftWin=$('#ftWin'),ftJoin=$('#ftJoin'),ftInv=$('#ftInv');
+  if(ftWin){new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){ftWin.classList.add('won');o.disconnect()}}),{threshold:.4}).observe(ftWin)}
+  if(ftJoin){ftJoin.addEventListener('click',()=>{const o=ftInv.hidden;ftInv.hidden=!o;ftJoin.setAttribute('aria-expanded',o);if(o)ftInv.querySelector('a').focus({preventScroll:true})})}  /* hero chars */
   const h1=$('#h1');let i=0;
   h1.querySelectorAll('.w').forEach(w=>{w.innerHTML=[...w.textContent].map(ch=>`<span class="c" style="--i:${i++}">${ch}</span>`).join('')});
   setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{h1.classList.add('go');$('#hero').classList.add('go')})),goDelay);
