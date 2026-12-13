@@ -240,9 +240,10 @@ section{position:relative;overflow-x:clip}
 .ag-menu a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .ag-stage{position:relative;grid-row:1;grid-column:2;margin:calc(-1 * clamp(100px,13vh,130px)) 0 calc(-1 * clamp(28px,5vh,56px))}
 .ag-fig{position:absolute;left:50%;bottom:0;height:calc(100% - 100px);aspect-ratio:1080/1341;max-width:none;transform:translate3d(calc(-57% + var(--px,0) * 12px),calc(var(--py,0) * 6px),0);transition:transform .5s var(--ease)}
-.ag-fig img{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter .4s}
+.ag-im{display:block;width:100%;height:100%;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));transition:filter .4s}
+.ag-fig img{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%);opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 .hero.go .ag-fig img{opacity:1;transform:none}
-.ag-fig:hover img{filter:drop-shadow(0 20px 40px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(240,26,12,.28)) brightness(1.04)}
+.ag-fig:hover .ag-im{filter:drop-shadow(0 20px 40px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(240,26,12,.32)) brightness(1.04)}
 .hs{position:absolute;left:var(--x);top:var(--y);z-index:2;width:22px;height:22px;margin:-11px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;opacity:0;transition:opacity .5s 1.2s}
 .hero.go .hs{opacity:1}
 .hs::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--red-hi),0 0 14px var(--red-hi)}
@@ -653,8 +654,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
     </div>
     <div class="ag-stage" id="agStage">
       <div class="ag-fig" id="agFig">
-        <img src="img/luixgod-operador.webp" alt="LuixGod de uniforme tático, batendo continência" width="1080" height="1341" decoding="async" fetchpriority="high">
-        <button class="hs" type="button" style="--x:46.7%;--y:39.8%" data-side="l"><span>Patch de nome</span><small>Marca própria: LuixGod</small></button>
+        <span class="ag-im"><img src="img/luixgod-operador.webp" alt="LuixGod de uniforme tático, batendo continência" width="1080" height="1341" decoding="async" fetchpriority="high"></span>
         <button class="hs mr" type="button" style="--x:79.3%;--y:37.6%"><span>Rádio</span><small>Ao vivo na Twitch com a comunidade</small></button>
         <button class="hs mr" type="button" style="--x:81.7%;--y:47.8%" data-side="l"><span>Espaço para sua marca</span><small>Patch de parceiro no uniforme</small></button>
         <button class="hs mr" type="button" style="--x:93%;--y:47.3%"><span>Brasil</span><small>Conteúdo em PT-BR</small></button>
@@ -703,7 +703,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
   <div class="wrap">
     <span class="lbl rv">Sobre o LuixGod</span>
     <figure class="media">
-      <div class="ph " style="aspect-ratio:5/6" role="img" aria-label="Espaço reservado para foto"><span><b>Foto · bastidores</b><small>img/bastidores.jpg · 1000×1200</small></span></div>
+      <img src="img/bastidores.jpg" alt="Bastidores de uma gravação em estúdio: o monitor da câmera mostra o LuixGod sentado, com a camisa da equipe" width="709" height="945" loading="lazy" decoding="async">
     </figure>
     <div class="about-copy">
       <h2 class="disp glow rv bt"><span class="ln"><span>Quem é</span></span><span class="ln"><span><em>LuixGod?</em></span></span></h2>
