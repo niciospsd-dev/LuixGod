@@ -1,0 +1,18 @@
+{
+  "_como_usar": "Números do mídia kit. Edite à mão os campos manuais; o robô do GitHub (.github/workflows/atualizar-dados.yml) preenche sozinho youtube e twitch uma vez por dia. Enquanto alguma rede em 'seguidores' estiver null, o site mostra o totalManual.",
+  "atualizadoEm": null,
+  "seguidores": {
+    "twitch": null,
+    "youtube": null,
+    "instagram": null,
+    "tiktok": null,
+    "totalManual": 17000
+  },
+  "visualizacoes": 1400000,
+  "alcance": 418500,
+  "interacoes": 170600,
+  "automatico": {
+    "youtube": null,
+    "twitch": null
+  }
+}

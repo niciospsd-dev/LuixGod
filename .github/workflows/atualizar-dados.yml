@@ -1,0 +1,35 @@
+name: Atualizar números do mídia kit
+
+on:
+  schedule:
+    - cron: '0 9 * * *'   # todo dia às 06:00 (horário de Brasília)
+  workflow_dispatch:       # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Buscar números no YouTube e na Twitch
+        run: node .github/scripts/atualizar-dados.mjs
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      - name: Salvar no repositório (a Vercel publica sozinha)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados.json
+          git diff --cached --quiet || { git commit -m "Números atualizados automaticamente" && git push; }
