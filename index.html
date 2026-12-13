@@ -408,6 +408,15 @@ section{position:relative;overflow-x:clip}
 .logos .sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);margin:8px 15%}
 .logos .lg{height:clamp(24px,calc(var(--h)*1cqi),calc(var(--h)*9px));width:auto;max-width:42%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.18));transition:transform .45s var(--ease)}
 .logos .card:hover .lg{transform:scale(1.04)}
+.hon-k{margin:clamp(26px,3vw,40px) 0 12px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85);text-align:center}
+.hon-k i{font-style:normal;margin:0 .5em;color:#fff}
+.honors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hon{display:flex;align-items:center;gap:16px;padding:20px 22px;text-align:left}
+.hon svg{flex:none;width:clamp(40px,3.4vw,52px);fill:none;stroke:var(--red-hi);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(240,26,12,.45));transition:transform .4s var(--ease)}
+.hon:hover svg{transform:rotate(-8deg) scale(1.08)}
+.hon span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi)}
+.hon b{display:block;margin-top:4px;font-family:var(--title);font-weight:800;font-size:clamp(17px,1.5vw,22px);line-height:1.1;text-transform:uppercase}
+@media (max-width:600px){.honors{grid-template-columns:1fr}}
 .wm strong{font-weight:900;font-size:clamp(20px,7.2cqi,44px);text-transform:uppercase}
 .wm small{font-weight:800;font-size:clamp(11px,2.8cqi,16px);text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 .wm.lc strong{text-transform:none;font-weight:700;letter-spacing:-.01em}
@@ -893,8 +902,14 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
           <img class="lg" style="--h:10" src="img/logos/fifine.png" width="289" height="110" loading="lazy" alt="fifine">
           <img class="lg" style="--h:14" src="img/logos/x-ray.png" width="252" height="150" loading="lazy" alt="X-Ray">
           <img class="lg" style="--h:9.5" src="img/logos/melgeek.png" width="489" height="120" loading="lazy" alt="MelGeek">
+          <img class="lg" style="--h:12" src="img/logos/titorion.png" width="477" height="174" loading="lazy" alt="Titorion">
         </div>
       </div>
+      <p class="hon-k rv">Honrarias <i>◆</i> R6 Awards</p>
+      <ul class="honors rv">
+        <li class="card hon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 6h18v10c0 6-4 10.5-9 10.5S15 22 15 16z"/><path d="M15 10H8c0 6 3 9 8 9.5M33 10h7c0 6-3 9-8 9.5M24 26.5V34M16 42h16l-2-8H18z"/></svg><div><span>Indicado</span><b>Melhor streamer</b></div></li>
+        <li class="card hon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 6h18v10c0 6-4 10.5-9 10.5S15 22 15 16z"/><path d="M15 10H8c0 6 3 9 8 9.5M33 10h7c0 6-3 9-8 9.5M24 26.5V34M16 42h16l-2-8H18z"/></svg><div><span>Finalista</span><b>Melhor criador de conteúdo</b></div></li>
+      </ul>
     </div>
   </div>
 </section>
