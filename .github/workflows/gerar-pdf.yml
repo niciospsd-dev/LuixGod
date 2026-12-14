@@ -1,0 +1,71 @@
+name: Gerar PDF do mídia kit
+
+# Gera relatorio/luixgod-midia-kit-2026.pdf a partir de relatorio/index.html + dados.json.
+on:
+  push:
+    branches: [main]
+    paths:
+      - dados.json
+      - relatorio/index.html
+      - relatorio/img/**
+      - img/logos/**
+      - img/blueprint.svg
+      - fonts/**
+  workflow_run:                       # depois do robô diário dos seguidores
+    workflows: ['Atualizar números do mídia kit']
+    types: [completed]
+  workflow_dispatch:                  # botão "Run workflow" para gerar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gerar-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # Só gera de novo se os dados ou o modelo mudaram (evita commit e deploy à toa).
+      - name: Verificar se algo mudou
+        id: hash
+        run: |
+          novo=$(cat dados.json relatorio/index.html | grep -v '"atualizadoEm"' | grep -v '"em":' | sha256sum | cut -d' ' -f1)
+          novo="$novo-$(find relatorio/img img/logos fonts img/blueprint.svg -type f -exec sha256sum {} + | sort | sha256sum | cut -d' ' -f1)"
+          echo "novo=$novo" >> "$GITHUB_OUTPUT"
+          if [ "$(cat relatorio/.pdf-hash 2>/dev/null)" = "$novo" ] && [ -f relatorio/luixgod-midia-kit-2026.pdf ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "Nada mudou desde o último PDF."; echo "pular=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Gerar PDF
+        if: steps.hash.outputs.pular != '1'
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=20000 --run-all-compositor-stages-before-draw \
+            --print-to-pdf=/tmp/midia-kit.pdf "http://localhost:8080/relatorio/index.html"
+          ls -la /tmp/midia-kit.pdf
+          # Confere se o PDF saiu completo: 8 páginas e as fontes da marca.
+          paginas=$(grep -a -o '/Type */Page[^s]' /tmp/midia-kit.pdf | wc -l)
+          echo "Páginas: $paginas"
+          [ "$paginas" -eq 8 ] || { echo "::error::O PDF saiu com $paginas páginas (esperado 8)."; exit 1; }
+          grep -a -q 'EPICPRO' /tmp/midia-kit.pdf || { echo "::error::A fonte Epic Pro não entrou no PDF."; exit 1; }
+          grep -a -q 'Apotek' /tmp/midia-kit.pdf || { echo "::error::A fonte Apotek (Adobe Fonts) não carregou."; exit 1; }
+          mv /tmp/midia-kit.pdf relatorio/luixgod-midia-kit-2026.pdf
+          echo "${{ steps.hash.outputs.novo }}" > relatorio/.pdf-hash
+
+      - name: Salvar no repositório
+        if: steps.hash.outputs.pular != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add relatorio/luixgod-midia-kit-2026.pdf relatorio/.pdf-hash
+          git commit -m "PDF do mídia kit atualizado" || exit 0
+          git pull --rebase origin main
+          git push

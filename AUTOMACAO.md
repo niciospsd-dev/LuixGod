@@ -98,3 +98,15 @@ No GitHub: aba **Actions → Atualizar números do mídia kit → Run workflow**
 - Twitch: `luixxgod`
 
 Para trocar, edite `YT_HANDLE` / `TWITCH_LOGIN` no topo de `.github/scripts/atualizar-dados.mjs`.
+
+---
+
+## PDF do mídia kit (automático)
+
+O botão "Baixar relatório (PDF)" entrega `relatorio/luixgod-midia-kit-2026.pdf`, que é gerado sozinho pelo robô **Gerar PDF do mídia kit** (GitHub Actions):
+
+- Sempre que os números mudam (pelo admin, pelo robô diário ou à mão), o robô monta o PDF em 16:9 a partir da página `relatorio/index.html` com os dados do `dados.json` e salva no repositório. Em cerca de 2 a 3 minutos o PDF novo está no site.
+- Para mudar textos, fotos ou a ordem das páginas do PDF, edite `relatorio/index.html` (as imagens leves do PDF ficam em `relatorio/img/`). O robô gera de novo sozinho.
+- Para gerar na hora: GitHub → **Actions** → **Gerar PDF do mídia kit** → **Run workflow**.
+- Se o robô falhar (por exemplo, a fonte da Adobe não carregou), o PDF anterior continua no site e o GitHub avisa por e-mail. É só rodar de novo.
+- Os números dos Reels (página "Missões em destaque") são fixos no modelo, como no site.

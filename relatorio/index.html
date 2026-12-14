@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>LuixGod — Mídia Kit 2026 (relatório)</title>
+<!-- Modelo do PDF. O robô do GitHub abre esta página, preenche com o dados.json e salva como PDF 16:9. -->
+<link rel="stylesheet" href="https://use.typekit.net/htv7lvo.css">
+<style>
+@font-face{font-family:"Epic Pro";src:url("../fonts/epic-pro.otf") format("opentype");font-weight:100 900;font-display:block}
+@page{size:1920px 1080px;margin:0}
+:root{--red:#D60A00;--red-hi:#F01A0C;--bg:#1B1B1B;--deep:#121111;--mute:#A9A9AD;--line:rgba(255,255,255,.12);
+  --t:"Epic Pro","Arial Black",sans-serif;--f:"apotek-variable","Arial Narrow",Arial,sans-serif;--m:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#000}
+body{color:#fff;font-family:var(--f);font-size:30px}
+.pg{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page;padding:110px 120px 100px}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.pg.red{background:radial-gradient(120% 140% at 15% 0%,#EE1408 0%,#CF0800 45%,#9E0000 100%)}
+.pg.deep{background:var(--deep)}
+/* moldura HUD */
+.hud{position:absolute;inset:44px;pointer-events:none;background:
+  linear-gradient(#fff,#fff) 0 0/30px 3px,linear-gradient(#fff,#fff) 0 0/3px 30px,
+  linear-gradient(#fff,#fff) 100% 0/30px 3px,linear-gradient(#fff,#fff) 100% 0/3px 30px,
+  linear-gradient(#fff,#fff) 0 100%/30px 3px,linear-gradient(#fff,#fff) 0 100%/3px 30px,
+  linear-gradient(#fff,#fff) 100% 100%/30px 3px,linear-gradient(#fff,#fff) 100% 100%/3px 30px;background-repeat:no-repeat;opacity:.55}
+.topo{position:absolute;top:62px;left:120px;right:120px;display:flex;justify-content:space-between;font-family:var(--m);font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.rod{position:absolute;bottom:58px;left:120px;right:120px;display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.rod svg{height:26px;width:auto}
+.k{font-family:var(--m);font-size:20px;letter-spacing:.24em;text-transform:uppercase;color:var(--red-hi)}
+.red .k{color:#fff;opacity:.85}
+h1,h2{margin:0;font-family:var(--t);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+h2{font-size:118px;margin-top:18px}
+p{margin:0}
+.logo .w{fill:#fff}.logo .x{fill:var(--red-hi)}
+.red .logo .x{fill:#fff}
+/* cards de número */
+.card{position:relative;overflow:hidden;border-radius:18px;padding:34px 36px;background:radial-gradient(130% 160% at 15% 0%,#EE1408 0%,#CF0800 40%,#A70000 100%);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.card::before{content:"";position:absolute;inset:-60%;background:url("../img/blueprint.svg") 0 0/560px repeat;opacity:.15;transform:rotate(-17deg)}
+.card>*{position:relative}
+.card .n{font-family:var(--t);font-weight:900;font-size:104px;line-height:.82;letter-spacing:-.035em;white-space:nowrap}
+.card .l{font-family:var(--t);font-weight:900;font-size:26px;line-height:.95;text-transform:uppercase}
+.card .l small{display:block;font-size:.75em;opacity:.85;margin-top:4px}
+.card.dk{background:#141313;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.card.dk::before{opacity:.06}
+.red .card.dk{background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.nota{font-family:var(--m);font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+/* 1 capa */
+.capa{padding:0}
+.capa .bg{position:absolute;inset:0;background:url("img/galpao.jpg") center/cover}
+.capa .fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,17,17,.96) 0%,rgba(18,17,17,.75) 45%,rgba(18,17,17,0) 75%),linear-gradient(0deg,rgba(18,17,17,.9),rgba(18,17,17,0) 40%)}
+.capa .op{position:absolute;right:40px;bottom:0;height:1040px}
+.capa .txt{position:absolute;left:140px;top:200px;width:900px}
+.capa .logo{width:820px;display:block;margin:26px 0 40px -14px}
+.capa .sub{font-family:var(--t);font-weight:900;font-size:40px;text-transform:uppercase;line-height:1}
+.capa .sub2{margin-top:16px;font-size:30px;color:#d8d8da}
+.chip{display:inline-flex;align-items:center;gap:14px;margin-top:56px;padding:16px 24px;border:2px solid rgba(255,255,255,.35);font-family:var(--m);font-size:20px;letter-spacing:.16em;text-transform:uppercase}
+.chip b{color:var(--red-hi);font-weight:400}
+.capa .tags{position:absolute;left:140px;bottom:120px;display:flex;gap:12px}
+.tag{padding:10px 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+
+/* 2 sobre */
+.sobre{display:grid;grid-template-columns:640px 1fr;gap:100px;align-items:center}
+.sobre .foto{height:820px;border-radius:18px;background:url("img/bastidores.jpg") center/cover;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.sobre p.t{margin-top:40px;font-size:34px;line-height:1.4;max-width:980px}
+.sobre p.t b{font-weight:800}
+.sobre .tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.sobre .tag{background:rgba(0,0,0,.18)}
+
+/* 3 resumo */
+.res .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px}
+.res .grid .card{height:330px;align-items:center;text-align:center;justify-content:center;gap:26px}
+.res .grid .card .n{font-size:150px}
+.res .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:30px}
+.res .grid2 .card{height:170px;flex-direction:row;align-items:center}
+.res .grid2 .card .n{font-size:92px}
+.res .nota{position:absolute;left:120px;right:120px;bottom:120px;text-align:center}
+
+/* 4-5 plataformas */
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px}
+.rede{display:flex;flex-direction:column;gap:22px}
+.rede header{display:flex;align-items:center;gap:22px}
+.rede header img{height:130px;width:auto;object-fit:contain}
+.rede h3{margin:0;font-family:var(--t);font-weight:900;font-size:62px;text-transform:uppercase;line-height:.9}
+.rede h3 small{display:block;margin-top:8px;font-family:var(--m);font-weight:400;font-size:20px;letter-spacing:.12em;color:var(--mute);text-transform:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cards .card{height:236px;padding:30px 30px}
+.cards .card .n{font-size:78px}
+.cards .card .l{font-size:23px}
+.cards .card.full{grid-column:1/-1}
+.pgplat .nota{position:absolute;left:120px;bottom:112px}
+
+/* 6 conteúdo */
+.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:56px}
+.reel{position:relative;height:480px;border-radius:16px;overflow:hidden;background:#000 center/cover;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0) 55%)}
+.reel div{position:absolute;left:22px;right:22px;bottom:22px;z-index:1}
+.reel b{display:block;font-family:var(--t);font-weight:900;font-size:40px;line-height:.9}
+.reel span{display:block;margin-top:10px;font-size:22px;font-weight:700;line-height:1.15}
+.reel i{position:absolute;top:18px;left:18px;z-index:1;padding:6px 12px;background:var(--red-hi);font-style:normal;font-family:var(--t);font-weight:900;font-size:20px}
+.comu{display:flex;gap:40px;align-items:center;margin-top:44px;padding:28px 34px;background:#141313;border:1px solid var(--line);border-left:5px solid var(--red-hi)}
+.comu b{font-family:var(--t);font-weight:900;font-size:34px;text-transform:uppercase;white-space:nowrap}
+.comu p{font-size:24px;line-height:1.35;color:#d0d0d2}
+
+/* 7 parcerias */
+.parc{display:grid;grid-template-columns:720px 1fr;gap:80px;align-items:start}
+.parc .foto{width:720px;height:auto;display:block;margin-top:-10px}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.logos div{height:146px;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);border-radius:14px}
+.logos img{max-width:100%;max-height:100%;object-fit:contain}
+.hon{margin-top:36px}
+.hon ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hon li{display:flex;gap:20px;align-items:center;padding:20px 24px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2);border-radius:14px}
+.hon svg{width:54px;height:54px;flex:none;fill:#fff}
+.hon small{display:block;font-family:var(--m);font-size:17px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.hon b{display:block;margin-top:6px;font-family:var(--t);font-weight:900;font-size:30px;text-transform:uppercase;line-height:.95}
+
+/* 8 contato */
+.fim{padding:0}
+.fim .bg{position:absolute;inset:0;background:url("img/comunidade.jpg") center/cover}
+.fim .in{position:absolute;inset:0;padding:150px 140px;display:grid;grid-template-columns:1.15fr 1fr;gap:90px;align-items:center}
+.fim h2{font-size:132px}
+.fim .lead{margin-top:30px;font-size:32px;line-height:1.4;color:#e2e2e4;max-width:820px}
+.ct{display:flex;flex-direction:column;gap:20px}
+.ct div{padding:28px 32px;background:rgba(18,17,17,.82);border:1px solid rgba(255,255,255,.16);border-left:5px solid var(--red-hi)}
+.ct small{display:block;font-family:var(--m);font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.ct b{display:block;margin-top:8px;font-size:38px;font-weight:800}
+.ct .redes b{font-size:28px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- 1 CAPA -->
+<section class="pg capa">
+  <div class="bg"></div><div class="fade"></div>
+  <img class="op" src="img/operador.png" alt="">
+  <div class="hud"></div>
+  <div class="topo"><span>Mídia kit 2026</span><span>Rainbow Six Siege · Content Creator</span></div>
+  <div class="txt">
+    <span class="k">Dossiê do operador</span>
+    <svg class="logo" viewBox="150 279 696 444" aria-label="LuixGod"><g class="w"><path d="M713.51,468.48c-6.26-2.58-14.43-5.08-21.81-5.35-16.51-.59-32.36-.59-48.84.07-7.8.31-16.07,2.95-22.7,5.95-12.71,5.77-16.73,17.4-16.94,30.45-.24,15.07,6.3,28.44,21.71,33.24,15.24,4.74,31.64,4.44,48.01,4.54,13.38.08,26.67-.42,39.32-5.33,14.74-5.72,19.4-18.35,19.32-32.51-.07-13.46-4.56-25.47-18.07-31.06ZM693.31,521.11c-16.88,2.15-34.4,1.8-50.6.31-12.28-1.13-18.71-10.72-18.52-21.89.18-10.59,6.3-19.53,17.96-20.9,16.31-1.9,33.84-1.88,50.26-.07,11.66,1.29,18.48,10.14,18.52,21.05.03,10.32-5.59,19.96-17.62,21.5Z"/><path d="M811.71,464.39h-70.64v70.94s70.85-.29,70.85-.29c16.31-.07,28.11-13.62,30.54-29.42,2.83-21.15-10.12-38.83-30.75-41.23ZM821.45,503.52c-1.51,9.28-7.87,16.74-16.87,16.76l-42.53.09-.04-40.77c14.85-.25,28.79-.53,43.52.16,11.3.52,17.67,13.04,15.92,23.76Z"/><path d="M572.42,508.59l-27.05-.38v-11.01s48.51-.1,48.51-.1l.04,37.75h-10.4s-1.9-9.13-1.9-9.13c-6.29,2.83-11.98,8.23-18.39,8.91-12.14,1.29-27.33,1.85-39.35.2-12.76-1.75-25.73-11.7-28.27-24.63-1.38-7.06-1.42-15.99-.14-22.86,2.34-12.6,14.82-20.11,26.29-22.62,19.56-4.27,68.3-4.35,71.25,22.65l-20.86.17c-8.68-12.34-41.77-13.01-51.7-2.57-6.26,6.58-6.99,18.93-2.33,27.1,6.7,11.74,27.2,10.53,38.61,9.44,6.11-3.27,12.45-3.02,15.68-12.92Z"/><path d="M376.33,464.31l-.1,39.02c-.07,26.08-23.37,33.28-45.14,33.54l-34.68.42c-20.73.25-48.68-6.15-48.69-31.66l-.02-41,21.03-.02-.17,36.3c-.05,10.7,7.19,18.73,18.42,19.62,16.38,1.31,32.91,1.32,49.58.16,10.05-.7,18.41-8.99,18.49-19.06l.29-36.99,21-.33Z"/><polygon points="243.48 519.93 243.72 534.47 155.77 535.44 155.74 464.63 176.81 464.39 176.85 519.9 243.48 519.93"/><polygon points="411.67 535.59 389.75 534.87 389.87 464.44 411.38 464.43 411.67 535.59"/></g><g class="x"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></g></svg>
+    <p class="sub">Criador de conteúdo e streamer</p>
+    <p class="sub2">Luis “LuixGod” Pirola · Rainbow Six Siege</p>
+    <div class="chip">Dados do trimestre <b data-periodo>julho-setembro de 2026</b></div>
+  </div>
+</section>
+
+<!-- 2 SOBRE -->
+<section class="pg red">
+  <div class="hud"></div>
+  <div class="topo"><span>Grid 01 · Perfil</span><span>Mídia kit 2026</span></div>
+  <div class="sobre">
+    <div class="foto"></div>
+    <div>
+      <span class="k">Sobre o LuixGod</span>
+      <h2>Quem é<br>LuixGod?</h2>
+      <p class="t">Criador de conteúdo e streamer focado em <b>Rainbow Six Siege</b>. Transforma partidas, momentos de live e a própria vivência no cenário competitivo em conteúdo para diferentes plataformas.</p>
+      <p class="t" style="margin-top:24px">Entre <b>Twitch, YouTube, Instagram e TikTok</b>, mistura gameplay, entretenimento, interação com a comunidade e highlights, com presença conectada ao universo de Rainbow Six e ao público de FPS tático.</p>
+      <div class="tags"><span class="tag">Ubisoft Creators Program</span><span class="tag">R6 Esports BR Creator</span><span class="tag">Ex-Forças Armadas</span><span class="tag">Gameplay</span><span class="tag">Highlights</span><span class="tag">Comunidade</span></div>
+    </div>
+  </div>
+  <div class="rod"><span>LuixGod · Mídia kit 2026</span><span>02</span></div>
+</section>
+
+<!-- 3 RESUMO -->
+<section class="pg res">
+  <div class="hud"></div>
+  <div class="topo"><span>Grid 02-A · <span data-periodo-q>Q3</span></span><span>Resumo | Geral</span></div>
+  <span class="k">Resumo | Geral</span>
+  <h2>Resumo LuixGod</h2>
+  <div class="grid">
+    <div class="card"><span class="n" data-k="seguidores">+17K</span><span class="l">Seguidores agregados<small>Twitch, YouTube, Instagram e TikTok</small></span></div>
+    <div class="card"><span class="n" data-k="geral.visualizacoes">+1,4M</span><span class="l">Visualizações<small>nas redes sociais</small></span></div>
+    <div class="card"><span class="n" data-k="geral.diasAtivos" data-plus>+70</span><span class="l">Dias ativos<small>no trimestre</small></span></div>
+  </div>
+  <div class="grid2">
+    <div class="card dk"><span class="n" data-k="instagram.alcance">+418,5K</span><span class="l">Contas alcançadas<small>Instagram</small></span></div>
+    <div class="card dk"><span class="n" data-k="instagram.interacoes">+170,6K</span><span class="l">Interações<small>Instagram</small></span></div>
+  </div>
+  <p class="nota">Dados do trimestre <span data-periodo>julho-setembro de 2026</span></p>
+  <div class="rod"><span>LuixGod · Mídia kit 2026</span><span>03</span></div>
+</section>
+
+<!-- 4 INSTAGRAM + TIKTOK -->
+<section class="pg pgplat">
+  <div class="hud"></div>
+  <div class="topo"><span>Grid 02-B · 4 canais</span><span>Métricas | Plataformas</span></div>
+  <span class="k">Métricas por plataforma</span>
+  <div class="plat">
+    <div class="rede">
+      <header><img src="img/instagram.png" alt=""><h3>Instagram<small>@luixgod</small></h3></header>
+      <div class="cards">
+        <div class="card full"><span class="n" data-k="instagram.visualizacoes">+1,5M</span><span class="l">Visualizações</span></div>
+        <div class="card dk"><span class="n" data-k="instagram.alcance">+418,5K</span><span class="l">Contas alcançadas</span></div>
+        <div class="card dk"><span class="n" data-k="instagram.interacoes">+170,6K</span><span class="l">Interações com usuários</span></div>
+      </div>
+    </div>
+    <div class="rede">
+      <header><img src="img/tiktok.png" alt=""><h3>TikTok<small>@luixgod</small></h3></header>
+      <div class="cards">
+        <div class="card"><span class="n" data-k="tiktok.visualizacoes">+229,6K</span><span class="l">Visualizações</span></div>
+        <div class="card"><span class="n" data-k="tiktok.curtidas">+14K</span><span class="l">Curtidas</span></div>
+        <div class="card dk"><span class="n" data-k="tiktok.compartilhamentos">+1,8K</span><span class="l">Compartilhamentos</span></div>
+        <div class="card dk"><span class="n" data-k="tiktok.visitasPerfil">+1,3K</span><span class="l">Visitas ao perfil</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="nota">Dados do trimestre <span data-periodo>julho-setembro de 2026</span> · TikTok: <span data-k="tiktok.comentarios" data-raw>260</span> comentários</p>
+  <div class="rod"><span>LuixGod · Mídia kit 2026</span><span>04</span></div>
+</section>
+
+<!-- 5 TWITCH + YOUTUBE -->
+<section class="pg pgplat">
+  <div class="hud"></div>
+  <div class="topo"><span>Grid 02-B · 4 canais</span><span>Métricas | Plataformas</span></div>
+  <span class="k">Métricas por plataforma</span>
+  <div class="plat">
+    <div class="rede">
+      <header><img src="img/twitch.png" alt=""><h3>Twitch<small>twitch.tv/luixxgod</small></h3></header>
+      <div class="cards">
+        <div class="card"><span class="n"><span data-k="twitch.horasStreamadas" data-plus>+119</span>h</span><span class="l">Tempo streamado</span></div>
+        <div class="card"><span class="n" data-k="twitch.minutosAssistidos" data-plus>+134</span><span class="l">Minutos assistidos</span></div>
+        <div class="card dk"><span class="n" data-k="twitch.espectadoresUnicos" data-raw>6.815</span><span class="l">Espectadores únicos</span></div>
+        <div class="card dk"><span class="n" data-k="twitch.espectadoresEngajados" data-raw>1.057</span><span class="l">Espectadores engajados</span></div>
+      </div>
+    </div>
+    <div class="rede">
+      <header><img src="img/youtube.png" alt=""><h3>YouTube<small>@luixgod</small></h3></header>
+      <div class="cards">
+        <div class="card full"><span class="n" data-k="youtube.visualizacoes">+53K</span><span class="l">Visualizações geradas</span></div>
+        <div class="card dk full"><span class="n" data-k="youtube.interacoes">+24K</span><span class="l">Interações engajadas</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="nota">Dados do trimestre <span data-periodo>julho-setembro de 2026</span></p>
+  <div class="rod"><span>LuixGod · Mídia kit 2026</span><span>05</span></div>
+</section>
+
+<!-- 6 CONTEÚDO -->
+<section class="pg deep">
+  <div class="hud"></div>
+  <div class="topo"><span>Grid 03 · Top 5 Reels</span><span>Conteúdo | Destaques</span></div>
+  <span class="k">Conteúdo | Destaques</span>
+  <h2>Missões em destaque</h2>
+  <div class="reels">
+    <div class="reel" style="background-image:url('img/reel-azami.jpg')"><i>#1</i><div><b>52,7 mil views</b><span>Play de Azami no Kafe</span></div></div>
+    <div class="reel" style="background-image:url('img/reel-operador.jpg')"><i>#2</i><div><b>28,2 mil views</b><span>Que operador vai ser retirado?</span></div></div>
+    <div class="reel" style="background-image:url('img/reel-solid.jpg')"><i>#3</i><div><b>21,6 mil views</b><span>Guia tático: Solid Snake</span></div></div>
+    <div class="reel" style="background-image:url('img/reel-patch.jpg')"><i>#4</i><div><b>18,8 mil views</b><span>Patch Note Y11S3.1</span></div></div>
+    <div class="reel" style="background-image:url('img/reel-fluxo.jpg')"><i>#5</i><div><b>10 mil views</b><span>Fluxo W7M Esports Bundle</span></div></div>
+  </div>
+  <div class="comu"><b>A tropa do LuixGod</b><p>Comunidade fechada, ativa e muito engajada na Twitch, que acompanha cada live, joga junto e participa de tudo. A entrada é exclusiva para inscritos (subs) do canal.</p></div>
+  <div class="rod"><span>LuixGod · Mídia kit 2026</span><span>06</span></div>
+</section>
+
+<!-- 7 PARCERIAS -->
+<section class="pg red">
+  <div class="hud"></div>
+  <div class="topo"><span>Grid 04 · Aliados</span><span>Parcerias</span></div>
+  <div class="parc">
+    <img class="foto" src="img/parcerias.png" alt="">
+    <div>
+      <span class="k">Parcerias</span>
+      <h2 style="font-size:104px">Quem já<br>confiou?</h2>
+      <div class="logos">
+        <div><img src="../img/logos/ubisoft-creators.png" alt="Ubisoft Creators Program"></div>
+        <div><img src="../img/logos/r6-esports-br.png" alt="R6 Esports BR"></div>
+        <div><img src="../img/logos/fifine.png" alt="Fifine"></div>
+        <div><img src="../img/logos/x-ray.png" alt="X-Ray"></div>
+        <div><img src="../img/logos/melgeek.png" alt="MelGeek"></div>
+        <div><img src="../img/logos/titorion.png" alt="Titorion"></div>
+      </div>
+      <div class="hon">
+        <span class="k">Honrarias ◆ R6 Awards</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1Z"/></svg><div><small>Indicado</small><b>Melhor streamer</b></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1Z"/></svg><div><small>Finalista</small><b>Melhor criador de conteúdo</b></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rod"><span>LuixGod · Mídia kit 2026</span><span>07</span></div>
+</section>
+
+<!-- 8 CONTATO -->
+<section class="pg fim">
+  <div class="bg"></div>
+  <div class="hud"></div>
+  <div class="topo"><span>Fim de partida ◆ Mídia kit 2026</span><span>Contato</span></div>
+  <div class="in">
+    <div>
+      <span class="k">Sua marca no esquadrão</span>
+      <h2>Vamos fechar uma parceria?</h2>
+      <p class="lead">Publis integradas ao gameplay, ativações ao vivo e entregas em todas as plataformas, com a linguagem do público gamer.</p>
+    </div>
+    <div class="ct">
+      <div><small>E-mail comercial</small><b>contatoluixgod@gmail.com</b></div>
+      <div><small>WhatsApp</small><b>(19) 98198-3071</b></div>
+      <div class="redes"><small>Redes</small><b>twitch.tv/luixxgod<br>youtube.com/@luixgod<br>instagram.com/luixgod · tiktok.com/@luixgod</b></div>
+    </div>
+  </div>
+  <div class="rod"><span>© 2026 Luis “LuixGod” Pirola</span><span>linktr.ee/luixgod</span></div>
+</section>
+
+<script>
+// Preenche com o dados.json (mesmas regras do site) e avisa quando está pronto para virar PDF.
+(async()=>{
+  try{
+    const d=await fetch('../dados.json',{cache:'no-store'}).then(r=>r.json());
+    const s=d.seguidores||{},redes=['twitch','youtube','instagram','tiktok'].map(k=>s[k]);
+    const total=redes.every(n=>typeof n==='number')?redes.reduce((a,b)=>a+b,0):s.totalManual;
+    const val=k=>k==='seguidores'?total:k.split('.').reduce((o,p)=>o&&o[p],d);
+    const br=(n,dec=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    const curto=n=>{const M=n>=1e6,x=Math.round(n/(M?1e6:1e3)*10)/10;return '+'+br(x,Number.isInteger(x)?0:1)+(M?'M':'K')};
+    document.querySelectorAll('[data-k]').forEach(el=>{
+      const n=val(el.dataset.k);if(typeof n!=='number'||n<0)return;
+      el.textContent=el.hasAttribute('data-raw')?br(n):el.hasAttribute('data-plus')?'+'+br(n):n<1000?'+'+br(n):curto(n);
+    });
+    const p=d.periodo||{},tri=['janeiro-março','abril-junho','julho-setembro','outubro-dezembro'][p.trimestre-1];
+    if(tri){document.querySelectorAll('[data-periodo]').forEach(e=>e.textContent=tri+(p.ano?' de '+p.ano:''));document.querySelectorAll('[data-periodo-q]').forEach(e=>e.textContent='Q'+p.trimestre)}
+  }catch(e){console.error(e)}
+  await document.fonts.ready;
+  document.body.dataset.pronto='1';
+})();
+</script>
+</body>
+</html>
