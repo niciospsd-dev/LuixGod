@@ -11,6 +11,8 @@ on:
       - img/logos/**
       - img/blueprint.svg
       - fonts/**
+      - .github/workflows/gerar-pdf.yml
+      - .github/scripts/conferir-pdf.py
   workflow_run:                       # depois do robô diário dos seguidores
     workflows: ['Atualizar números do mídia kit']
     types: [completed]
@@ -51,12 +53,9 @@ jobs:
             --virtual-time-budget=20000 --run-all-compositor-stages-before-draw \
             --print-to-pdf=/tmp/midia-kit.pdf "http://localhost:8080/relatorio/index.html"
           ls -la /tmp/midia-kit.pdf
-          # Confere se o PDF saiu completo: 8 páginas e as fontes da marca.
-          paginas=$(grep -a -o '/Type */Page[^s]' /tmp/midia-kit.pdf | wc -l)
-          echo "Páginas: $paginas"
-          [ "$paginas" -eq 8 ] || { echo "::error::O PDF saiu com $paginas páginas (esperado 8)."; exit 1; }
-          grep -a -q 'EPICPRO' /tmp/midia-kit.pdf || { echo "::error::A fonte Epic Pro não entrou no PDF."; exit 1; }
-          grep -a -q 'Apotek' /tmp/midia-kit.pdf || { echo "::error::A fonte Apotek (Adobe Fonts) não carregou."; exit 1; }
+          # Confere se o PDF saiu completo (8 páginas, 16:9 e as fontes da marca) antes de trocar o do site.
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pypdf
+          /tmp/v/bin/python .github/scripts/conferir-pdf.py /tmp/midia-kit.pdf
           mv /tmp/midia-kit.pdf relatorio/luixgod-midia-kit-2026.pdf
           echo "${{ steps.hash.outputs.novo }}" > relatorio/.pdf-hash
 
