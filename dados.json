@@ -1,5 +1,5 @@
 {
-  "_como_usar": "Números do mídia kit. Edite à mão os campos manuais; o robô do GitHub (.github/workflows/atualizar-dados.yml) preenche sozinho youtube e twitch uma vez por dia. Enquanto alguma rede em 'seguidores' estiver null, o site mostra o totalManual.",
+  "_como_usar": "Números do mídia kit. Edite pelo admin (/admin) ou à mão. O robô do GitHub preenche seguidores.youtube e seguidores.twitch uma vez por dia. Enquanto alguma rede em 'seguidores' estiver null, o site mostra o totalManual.",
   "atualizadoEm": null,
   "seguidores": {
     "twitch": null,
@@ -8,9 +8,32 @@
     "tiktok": null,
     "totalManual": 17000
   },
-  "visualizacoes": 1400000,
-  "alcance": 418500,
-  "interacoes": 170600,
+  "geral": {
+    "visualizacoes": 1400000,
+    "diasAtivos": 70
+  },
+  "instagram": {
+    "visualizacoes": 1500000,
+    "alcance": 418500,
+    "interacoes": 170600
+  },
+  "tiktok": {
+    "visualizacoes": 229600,
+    "curtidas": 14000,
+    "compartilhamentos": 1800,
+    "visitasPerfil": 1300,
+    "comentarios": 260
+  },
+  "twitch": {
+    "horasStreamadas": 119,
+    "minutosAssistidos": 134,
+    "espectadoresUnicos": 6815,
+    "espectadoresEngajados": 1057
+  },
+  "youtube": {
+    "visualizacoes": 53000,
+    "interacoes": 24000
+  },
   "automatico": {
     "youtube": null,
     "twitch": null

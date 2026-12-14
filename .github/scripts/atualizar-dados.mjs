@@ -7,7 +7,9 @@ const YT_HANDLE = process.env.YT_HANDLE || '@luixgod';
 const TWITCH_LOGIN = process.env.TWITCH_LOGIN || 'luixxgod';
 
 const dados = JSON.parse(await readFile(ARQ, 'utf8'));
-const antes = JSON.stringify({ ...dados, atualizadoEm: null });
+// Compara só os números (ignora as datas), para não gerar commit/deploy quando nada mudou.
+const semDatas = d => JSON.stringify({ ...d, atualizadoEm: null, automatico: Object.fromEntries(Object.entries(d.automatico || {}).map(([k, v]) => [k, v && { ...v, em: null }])) });
+const antes = semDatas(dados);
 dados.seguidores ??= {};
 dados.automatico ??= {};
 const agora = new Date().toISOString();
@@ -54,7 +56,7 @@ for (const [nome, fn] of [['YouTube', youtube], ['Twitch', twitch]]) {
   try { await fn(); } catch (e) { falhas.push(nome); console.error(`${nome}: falhou — ${e.message}`); }
 }
 
-if (JSON.stringify({ ...dados, atualizadoEm: null }) !== antes) {
+if (semDatas(dados) !== antes) {
   dados.atualizadoEm = agora;
   await writeFile(ARQ, JSON.stringify(dados, null, 2) + '\n');
   console.log('dados.json atualizado.');

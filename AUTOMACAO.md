@@ -1,29 +1,51 @@
-# Números automáticos do mídia kit
+# Admin e números automáticos do mídia kit
 
-Os números do site (seguidores agregados, visualizações, contas alcançadas e interações) ficam em **`dados.json`**.
-Um robô do GitHub roda **todo dia às 06:00** (horário de Brasília), busca os números públicos do **YouTube** e da **Twitch**, atualiza o `dados.json` e a Vercel publica o site sozinha.
+Todas as métricas do site (seguidores, visualizações, Instagram, TikTok, Twitch, YouTube e dias ativos) ficam em **`dados.json`**. Ele pode ser alterado de três jeitos:
+
+1. **Admin com senha** em `/admin` (ex.: `https://luixgod.vercel.app/admin`): o cliente entra, muda os números e clica em salvar.
+2. **Robô diário** do GitHub: todo dia às 06:00 (horário de Brasília) busca os seguidores do **YouTube** e da **Twitch**.
+3. **À mão** no GitHub: abrir o `dados.json`, clicar no lápis, mudar e clicar em **Commit changes**.
+
+Em todos os casos, o site atualiza sozinho em cerca de 1 minuto.
 
 ## Como o total de seguidores é calculado
 
-Em `dados.json`, o bloco `seguidores` tem uma linha por rede:
+O site soma os seguidores das quatro redes (Instagram, TikTok, Twitch e YouTube). Enquanto **alguma** estiver vazia, mostra o **total manual**. O admin mostra, antes de salvar, qual total vai aparecer no site.
 
-```json
-"seguidores": {
-  "twitch": null,      ← o robô preenche
-  "youtube": null,     ← o robô preenche
-  "instagram": null,   ← preencha à mão
-  "tiktok": null,      ← preencha à mão
-  "totalManual": 17000
-}
-```
+---
 
-- Enquanto **alguma** rede estiver `null`, o site mostra o `totalManual`.
-- Quando as **quatro** estiverem preenchidas, o site passa a mostrar a **soma** delas.
-- Então: depois de ligar o robô, preencha `instagram` e `tiktok` com os números atuais. A partir daí YouTube e Twitch se atualizam sozinhos. Instagram e TikTok você atualiza de vez em quando, editando só esse arquivo.
+## Ligar o admin (uma vez só)
 
-`visualizacoes`, `alcance` e `interacoes` continuam manuais por enquanto (são números de período, que vêm dos insights do Instagram).
+### 1. Token do GitHub (é o que deixa o admin salvar no repositório)
 
-Para editar à mão: abra o `dados.json` no GitHub, clique no lápis, mude o número e clique em **Commit changes**. Em cerca de um minuto o site atualiza.
+1. No GitHub: foto do perfil → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Preencha:
+   - **Token name:** `luixgod-admin`
+   - **Expiration:** o maior prazo que fizer sentido (ex.: 1 ano). Anote a data: quando vencer, o admin avisa que não conseguiu salvar e é só gerar outro.
+   - **Repository access:** *Only select repositories* → **LuixGod**
+   - **Permissions → Repository permissions → Contents:** **Read and write** (só essa).
+3. Clique em **Generate token** e copie (ele só aparece uma vez).
+
+### 2. Variáveis na Vercel
+
+No projeto **luixgod** na Vercel: **Settings → Environment Variables**. Crie duas (ambiente **Production**):
+
+| Key | Value |
+|---|---|
+| `ADMIN_PASSWORD` | a senha que o cliente vai usar (longa, ex.: 4 palavras aleatórias) |
+| `GITHUB_TOKEN` | o token do passo 1 |
+
+Depois vá em **Deployments**, clique nos três pontinhos do deploy mais recente → **Redeploy**. As variáveis só valem para deploys novos.
+
+### 3. Usar
+
+Abra `https://SEU-ENDERECO.vercel.app/admin`, digite a senha e pronto. O login dura 8 horas.
+
+- **Trocar a senha:** mude `ADMIN_PASSWORD` na Vercel e faça Redeploy. Todo mundo que estava logado é desconectado.
+- Os campos de Twitch e YouTube em "Seguidores" mostram a etiqueta *Atualizado pelo robô diário* quando o robô estiver ligado. Dá para mudar no admin, mas o robô sobrescreve no dia seguinte.
+- Cada vez que alguém salva, a Vercel faz um deploy novo (o plano grátis permite 100 por dia, bem mais que o necessário).
+
+---
 
 ## Ligar o robô (uma vez só)
 

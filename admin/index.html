@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · LuixGod Mídia Kit</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://use.typekit.net/htv7lvo.css">
+<style>
+@font-face{font-family:"Epic Pro";src:url("../fonts/epic-pro.otf") format("opentype");font-weight:100 900;font-display:swap}
+:root{--bg:#1B1B1B;--bg-deep:#121111;--card:#201f1f;--fg:#fff;--mute:#A9A9AD;--line:rgba(255,255,255,.1);--red:#D60A00;--red-hi:#F01A0C;
+  --font:"apotek-variable","Arial Narrow",Arial,sans-serif;--title:"Epic Pro","apotek-variable","Arial Black",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,rgba(214,10,0,.18),transparent 60%),var(--bg-deep);color:var(--fg);font-family:var(--font);font-size:17px}
+button,input{font:inherit;color:inherit}
+.xmk{display:block;fill:var(--red-hi)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,4vw,40px);background:rgba(18,17,17,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .xmk{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(240,26,12,.5))}
+.top h1{margin:0;font-family:var(--title);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.01em}
+.top h1 span{color:var(--mute);font-weight:600}
+.top .sp{flex:1}
+.top a,.top button.lk{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none;background:none;border:0;cursor:pointer;padding:6px 4px}
+.top a:hover,.top button.lk:hover{color:#fff}
+main{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,40px) 140px}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-hi)}
+h2{margin:8px 0 0;font-family:var(--title);font-weight:800;font-size:clamp(28px,4vw,44px);text-transform:uppercase;line-height:1}
+.lead{margin:12px 0 0;color:var(--mute);max-width:60ch;line-height:1.45}
+/* login */
+.login{max-width:420px;margin:clamp(30px,10vh,110px) auto 0;padding:32px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red-hi)}
+.login .xmk{width:56px;height:56px;margin-bottom:18px}
+.login label{display:block;margin-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.login input{width:100%;margin-top:8px;padding:14px 16px;background:#141313;border:1px solid rgba(255,255,255,.18);border-radius:0;font-size:18px}
+.login input:focus,.f input:focus{outline:2px solid var(--red-hi);outline-offset:0;border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border:0;background:var(--red-hi);color:#fff;font-family:var(--title);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 24px rgba(240,26,12,.35);transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(240,26,12,.45)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.login .btn{width:100%;margin-top:18px}
+.msg{min-height:1.4em;margin:14px 0 0;font-size:15px}
+.msg.err{color:#ff6b5e}.msg.ok{color:#7ee2a0}
+/* editor */
+.grupo{margin-top:34px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.grupo>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.grupo h3{margin:0;font-family:var(--title);font-weight:800;font-size:22px;text-transform:uppercase}
+.grupo header p{margin:0;color:var(--mute);font-size:14px}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+.f{display:flex;flex-direction:column;gap:7px;padding:14px;background:#171616;border:1px solid var(--line)}
+.f label{font-size:15px;font-weight:700}
+.f input{width:100%;padding:11px 12px;background:#0f0e0e;border:1px solid rgba(255,255,255,.16);border-radius:0;font-family:var(--mono);font-size:17px}
+.f .pv{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--mute)}
+.f .pv b{color:#fff;font-weight:400}
+.f.mudou{border-color:var(--red-hi)}
+.tag{align-self:flex-start;padding:3px 7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:rgba(240,26,12,.15);color:var(--red-hi);border:1px solid rgba(240,26,12,.4)}
+.total{margin-top:16px;padding:14px 16px;border-left:3px solid var(--red-hi);background:rgba(240,26,12,.08);font-size:15px;line-height:1.45}
+.total b{font-family:var(--title);font-weight:800;font-size:20px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,4vw,40px);background:rgba(18,17,17,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.barra .msg{margin:0;flex:1;min-width:200px}
+.info{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.top a,.top button.lk{white-space:nowrap}
+@media (max-width:560px){.top h1 span{display:none}.top{gap:10px}.barra .btn{width:100%}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="xmk" viewBox="240 274 444 452" aria-hidden="true"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></svg>
+  <h1>LuixGod <span>· Admin do mídia kit</span></h1>
+  <span class="sp"></span>
+  <a href="/" target="_blank" rel="noopener">Ver site ↗</a>
+  <button class="lk" id="sair" type="button" hidden>Sair</button>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section class="login" id="telaLogin" hidden>
+    <svg class="xmk" viewBox="240 274 444 452" aria-hidden="true"><polygon points="482.52 469.04 249.55 281.93 482.52 513.98 578.82 417.68 482.52 469.04"/><polygon points="440.85 531.88 673.82 718.98 440.85 486.93 344.55 583.24 440.85 531.88"/></svg>
+    <span class="k">Área restrita</span>
+    <h2>Entrar</h2>
+    <form id="formLogin">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="msg" id="msgLogin" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="telaEditor" hidden>
+    <span class="k">Métricas do site</span>
+    <h2>Atualizar números</h2>
+    <p class="lead">Digite os números completos (ex.: <b>1500000</b> ou <b>1.500.000</b>). Abaixo de cada campo aparece como o número vai ficar no site. Depois de salvar, o site atualiza em cerca de 1 minuto.</p>
+    <p class="info" id="info"></p>
+    <form id="formDados" novalidate>
+      <div id="grupos"></div>
+    </form>
+  </section>
+
+  <p class="msg err" id="msgGeral" role="alert"></p>
+</main>
+
+<div class="barra" id="barra" hidden>
+  <p class="msg" id="msgSalvar" role="status">Nenhuma alteração.</p>
+  <button class="btn" id="salvar" type="button" disabled>Salvar alterações</button>
+</div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s);
+  // Rótulos e formato de cada campo. "u": como o site mostra (K/M = abreviado, 1 = número inteiro).
+  const GRUPOS=[
+    {id:'seguidores',nome:'Seguidores',desc:'O site soma as quatro redes. Enquanto alguma estiver vazia, usa o total manual.',campos:[
+      ['instagram','Instagram','K'],['tiktok','TikTok','K'],['twitch','Twitch','K',true],['youtube','YouTube','K',true],['totalManual','Total manual','K']]},
+    {id:'geral',nome:'Resumo geral',desc:'Topo do site, carteira e rodapé.',campos:[['visualizacoes','Visualizações nas redes','M'],['diasAtivos','Dias ativos (últimos 3 meses)','1']]},
+    {id:'instagram',nome:'Instagram',campos:[['visualizacoes','Visualizações','M'],['alcance','Contas alcançadas','K'],['interacoes','Interações com usuários','K']]},
+    {id:'tiktok',nome:'TikTok',campos:[['visualizacoes','Visualizações','K'],['curtidas','Curtidas','K'],['compartilhamentos','Compartilhamentos','K'],['visitasPerfil','Visitas ao perfil','K'],['comentarios','Comentários','1']]},
+    {id:'twitch',nome:'Twitch',campos:[['horasStreamadas','Tempo streamado (horas)','1'],['minutosAssistidos','Minutos assistidos','1'],['espectadoresUnicos','Espectadores únicos','1'],['espectadoresEngajados','Espectadores engajados','1']]},
+    {id:'youtube',nome:'YouTube',campos:[['visualizacoes','Visualizações geradas','K'],['interacoes','Interações engajadas','K']]},
+  ];
+  let original=null,auto={};
+
+  const api=async(url,opt={})=>{
+    const r=await fetch(url,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opt});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error(j.erro||'Erro '+r.status);e.status=r.status;throw e}
+    return j;
+  };
+  const num=s=>{const d=String(s).replace(/\D/g,'');return d===''?null:Number(d)};
+  const br=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const noSite=(n,u)=>{
+    if(n===null)return '—';
+    if(u==='1')return br(n);
+    const M=n>=1e6;const x=Math.round(n/(M?1e6:1e3)*10)/10;
+    return '+'+br(x,Number.isInteger(x)?0:1)+(M?'M':'K');
+  };
+
+  function tela(qual){
+    $('#telaLogin').hidden=qual!=='login';$('#telaEditor').hidden=qual!=='editor';
+    $('#barra').hidden=qual!=='editor';$('#sair').hidden=qual!=='editor';
+    if(qual==='login')setTimeout(()=>$('#senha').focus(),50);
+  }
+
+  function montar(d){
+    original=d;auto=d.automatico||{};
+    const quando=d.atualizadoEm?new Date(d.atualizadoEm).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'nunca';
+    $('#info').textContent='Última atualização: '+quando;
+    $('#grupos').innerHTML='';
+    for(const g of GRUPOS){
+      const sec=document.createElement('section');sec.className='grupo';
+      sec.innerHTML=`<header><h3>${g.nome}</h3>${g.desc?`<p>${g.desc}</p>`:''}</header><div class="campos"></div>${g.id==='seguidores'?'<div class="total" id="total"></div>':''}`;
+      const box=sec.querySelector('.campos');
+      for(const [c,rot,u,robo] of g.campos){
+        const v=(d[g.id]||{})[c];const id=g.id+'-'+c;
+        const f=document.createElement('div');f.className='f';
+        f.innerHTML=`<label for="${id}">${rot}</label>${robo&&auto[c]?'<span class="tag">Atualizado pelo robô diário</span>':''}<input id="${id}" inputmode="numeric" autocomplete="off" data-g="${g.id}" data-c="${c}" data-u="${u}" value="${v==null?'':br(v)}" placeholder="${g.id==='seguidores'&&c!=='totalManual'?'vazio':''}"><span class="pv">No site: <b></b></span>`;
+        box.append(f);
+      }
+      $('#grupos').append(sec);
+    }
+    $('#grupos').querySelectorAll('input').forEach(i=>{i.addEventListener('input',atualizar);i.addEventListener('blur',()=>{const n=num(i.value);i.value=n===null?'':br(n)})});
+    atualizar();
+  }
+
+  function coletar(){
+    const out={};
+    $('#grupos').querySelectorAll('input').forEach(i=>{(out[i.dataset.g]??={})[i.dataset.c]=num(i.value)});
+    return out;
+  }
+
+  function atualizar(){
+    const atual=coletar();let mudou=0;
+    $('#grupos').querySelectorAll('input').forEach(i=>{
+      const n=num(i.value),antes=(original[i.dataset.g]||{})[i.dataset.c];
+      i.closest('.f').querySelector('.pv b').textContent=noSite(n,i.dataset.u);
+      const dif=(n??null)!==(antes??null);i.closest('.f').classList.toggle('mudou',dif);if(dif)mudou++;
+    });
+    const s=atual.seguidores,redes=['instagram','tiktok','twitch','youtube'].map(k=>s[k]);
+    const soma=redes.every(n=>n!==null)?redes.reduce((a,b)=>a+b,0):null;
+    $('#total').innerHTML=soma!==null
+      ?`Total no site: <b>${noSite(soma,'K')}</b> (soma das quatro redes)`
+      :`Total no site: <b>${noSite(s.totalManual,'K')}</b> (total manual, porque falta preencher alguma rede)`;
+    $('#salvar').disabled=!mudou;
+    const m=$('#msgSalvar');m.className='msg';m.textContent=mudou?`${mudou} ${mudou>1?'campos alterados':'campo alterado'}. Clique em salvar.`:'Nenhuma alteração.';
+  }
+
+  async function carregar(){
+    try{const j=await api('/api/dados');montar(j.dados);tela('editor')}
+    catch(e){if(e.status===401)tela('login');else{$('#msgGeral').textContent=e.message;tela('login')}}
+  }
+
+  $('#formLogin').addEventListener('submit',async ev=>{
+    ev.preventDefault();const b=ev.submitter||$('#formLogin .btn'),m=$('#msgLogin');
+    b.disabled=true;m.className='msg';m.textContent='Entrando…';
+    try{await api('/api/login',{method:'POST',body:JSON.stringify({senha:$('#senha').value})});$('#senha').value='';m.textContent='';await carregar()}
+    catch(e){m.className='msg err';m.textContent=e.message}
+    finally{b.disabled=false}
+  });
+
+  $('#salvar').addEventListener('click',async()=>{
+    const b=$('#salvar'),m=$('#msgSalvar');b.disabled=true;m.className='msg';m.textContent='Salvando…';
+    try{
+      const j=await api('/api/dados',{method:'PUT',body:JSON.stringify({dados:coletar()})});
+      montar(j.dados);m.className='msg ok';m.textContent='Salvo! O site atualiza em cerca de 1 minuto.';
+    }catch(e){
+      if(e.status===401){tela('login');$('#msgLogin').className='msg err';$('#msgLogin').textContent='Sua sessão expirou. Entre de novo; as alterações não salvas se perderam.';return}
+      m.className='msg err';m.textContent=e.message;b.disabled=false;
+    }
+  });
+
+  $('#sair').addEventListener('click',async()=>{try{await api('/api/login',{method:'DELETE'})}catch(e){}tela('login')});
+  addEventListener('beforeunload',e=>{if(!$('#barra').hidden&&!$('#salvar').disabled){e.preventDefault();e.returnValue=''}});
+
+  carregar();
+})();
+</script>
+</body>
+</html>
