@@ -1,6 +1,6 @@
 {
   "_como_usar": "Números do mídia kit. Edite pelo admin (/admin) ou à mão. O robô do GitHub preenche seguidores.youtube e seguidores.twitch uma vez por dia. Enquanto alguma rede em 'seguidores' estiver null, o site mostra o totalManual.",
-  "atualizadoEm": null,
+  "atualizadoEm": "2026-12-14T15:03:51.874Z",
   "periodo": {
     "trimestre": 3,
     "ano": 2026
@@ -13,7 +13,7 @@
     "totalManual": 17000
   },
   "geral": {
-    "visualizacoes": 1400000,
+    "visualizacoes": 1400001,
     "diasAtivos": 70
   },
   "instagram": {
