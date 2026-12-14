@@ -22,10 +22,5 @@
         }
       ]
     }
-  ],
-  "functions": {
-    "api/ler-prints.js": {
-      "maxDuration": 60
-    }
-  }
+  ]
 }
