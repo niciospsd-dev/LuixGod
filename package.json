@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Mídia kit LuixGod — dependências das funções /api na Vercel",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

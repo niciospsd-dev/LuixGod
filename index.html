@@ -827,7 +827,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
 
 <!-- ================= RESUMO ================= -->
 <section class="slide resumo" id="metricas" data-sec="metricas" data-label="Resumo | Geral">
-  <span class="hud" aria-hidden="true"></span><span class="hud-k" aria-hidden="true">Grid 02-A · Q3</span>
+  <span class="hud" aria-hidden="true"></span><span class="hud-k" aria-hidden="true">Grid 02-A · <span data-periodo-q>Q3</span></span>
   <div class="wrap">
     <span class="lbl rv">Resumo | Geral</span>
     <h2 class="disp glow rv bt c"><span class="ln"><span>Resumo LuixGod</span></span></h2>
@@ -836,7 +836,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
       <div class="card"><span class="n">+<span data-count="1.4" data-dec="1" data-k="geral.visualizacoes" data-u="M">1,4</span>M</span><span class="l">Visualizações<br><small>nas redes sociais</small></span></div>
       <div class="card"><span class="n">+<span data-count="70" data-k="geral.diasAtivos" data-u="1">70</span></span><span class="l">Dias ativos<br><small>nos últimos 3 meses</small></span></div>
     </div>
-    <p class="note rv">Dados do trimestre julho-setembro</p>
+    <p class="note rv">Dados do trimestre <span data-periodo>julho-setembro</span></p>
   </div>
 </section>
 
@@ -909,7 +909,7 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
         </div>
       </div>
     </div>
-    <p class="note rv">Dados do trimestre julho-setembro</p>
+    <p class="note rv">Dados do trimestre <span data-periodo>julho-setembro</span></p>
     <div class="report rv">
       <div><b>Relatório completo</b><span>Mídia kit 2026 em PDF, com todas as métricas e prints das plataformas.</span></div>
       <a class="btn red" href="relatorio/luixgod-midia-kit-2026.pdf" download="LuixGod - Midia Kit 2026.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar relatório (PDF)</a>
@@ -1126,6 +1126,8 @@ h2.bt.aim-on{letter-spacing:.025em}h2.bt.aim-on::before{left:-12px;top:-8px;opac
       if(el.dataset.count!==undefined){el.dataset.count=x;el.dataset.dec=dec}
     });
     const lv=document.querySelector('.gb-lv'),dias=val('geral.diasAtivos');if(lv&&typeof dias==='number')lv.dataset.tip='+'+dias+' dias ativos nos últimos 3 meses';
+      const p=d.periodo||{},tri=['janeiro-março','abril-junho','julho-setembro','outubro-dezembro'][p.trimestre-1];
+      if(tri){document.querySelectorAll('[data-periodo]').forEach(e=>e.textContent=tri+(p.ano?' de '+p.ano:''));document.querySelectorAll('[data-periodo-q]').forEach(e=>e.textContent='Q'+p.trimestre)}
   });
   /* barra do jogo: moedas contam, carteira abre, LB/RB trocam de seção */
   const fmt=n=>Math.round(n).toLocaleString('pt-BR');

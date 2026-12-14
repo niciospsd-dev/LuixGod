@@ -44,6 +44,20 @@ Abra `https://SEU-ENDERECO.vercel.app/admin`, digite a senha e pronto. O login d
 - **Trocar a senha:** mude `ADMIN_PASSWORD` na Vercel e faça Redeploy. Todo mundo que estava logado é desconectado.
 - Os campos de Twitch e YouTube em "Seguidores" mostram a etiqueta *Atualizado pelo robô diário* quando o robô estiver ligado. Dá para mudar no admin, mas o robô sobrescreve no dia seguinte.
 - Cada vez que alguém salva, a Vercel faz um deploy novo (o plano grátis permite 100 por dia, bem mais que o necessário).
+- **Período:** no bloco "Período" escolha o trimestre e o ano. O site mostra "Dados do trimestre outubro-dezembro de 2026" e o selo "Q4".
+
+### 4. Leitura automática das prints (opcional)
+
+No bloco "Ler prints" o cliente envia as prints dos painéis (até 8 por vez). O Claude lê os números, e os que correspondem a métricas do mídia kit entram nos campos, marcados com *Lido da print*, junto com o trimestre. **Nada é salvo sozinho:** a pessoa confere e clica em Salvar.
+
+Para ligar:
+
+1. Crie uma conta em **console.anthropic.com**, adicione créditos (Billing) e crie uma chave em **API Keys**.
+2. Na Vercel, crie a variável `ANTHROPIC_API_KEY` com essa chave e faça **Redeploy**.
+
+Custo: cada leitura de até 8 prints custa poucos centavos de dólar (modelo Claude Opus 5.5). Dá para definir um limite de gasto mensal no console da Anthropic (Settings → Limits).
+
+Sem essa variável, o resto do admin funciona normalmente; só o botão "Ler prints" avisa que a leitura não está ligada.
 
 ---
 

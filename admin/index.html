@@ -58,6 +58,20 @@ h2{margin:8px 0 0;font-family:var(--title);font-weight:800;font-size:clamp(28px,
 .barra .msg{margin:0;flex:1;min-width:200px}
 .info{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute)}
 .top a,.top button.lk{white-space:nowrap}
+.f select{width:100%;padding:11px 12px;background:#0f0e0e;border:1px solid rgba(255,255,255,.16);border-radius:0;font-size:16px;color:#fff}
+.f select:focus{outline:2px solid var(--red-hi);border-color:transparent}
+.pvp{margin:14px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute)}.pvp b{color:#fff;font-weight:400}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-top:16px;padding:28px 16px;border:1.5px dashed rgba(255,255,255,.25);background:#171616;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--red-hi);background:rgba(240,26,12,.06)}
+.drop u{color:var(--red-hi);text-decoration:none;font-weight:700}.drop small{color:var(--mute);font-size:13px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.thumbs:empty{display:none}
+.th{position:relative;width:86px;height:86px;border:1px solid var(--line);background:#0f0e0e}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:14px;line-height:22px;cursor:pointer;padding:0}
+.acoes{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}.acoes .msg{margin:0}
+.obs{margin-top:14px;padding:12px 14px;border-left:3px solid rgba(255,255,255,.4);background:rgba(255,255,255,.05);font-size:14px;line-height:1.5;color:#dcdcdc}
+.tag.lt{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.sec{background:transparent;border:1px solid rgba(255,255,255,.3);box-shadow:none}
 @media (max-width:560px){.top h1 span{display:none}.top{gap:10px}.barra .btn{width:100%}}
 [hidden]{display:none!important}
 </style>
@@ -91,7 +105,23 @@ h2{margin:8px 0 0;font-family:var(--title);font-weight:800;font-size:clamp(28px,
     <h2>Atualizar números</h2>
     <p class="lead">Digite os números completos (ex.: <b>1500000</b> ou <b>1.500.000</b>). Abaixo de cada campo aparece como o número vai ficar no site. Depois de salvar, o site atualiza em cerca de 1 minuto.</p>
     <p class="info" id="info"></p>
+    <section class="grupo" id="secPrints">
+      <header><h3>Ler prints</h3><p>Opcional: preenche os campos sozinho</p></header>
+      <p class="lead" style="margin:0;font-size:15px">Envie prints dos painéis do Instagram, TikTok, Twitch ou YouTube. Os números encontrados entram nos campos abaixo, marcados com <b>Lido da print</b>, para você conferir antes de salvar. Só entram métricas que o mídia kit já mostra.</p>
+      <label class="drop" id="drop"><input type="file" id="arquivos" accept="image/png,image/jpeg,image/webp" multiple hidden><span>Arraste as prints aqui ou <u>escolha os arquivos</u></span><small>Até 8 imagens por vez</small></label>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="acoes"><button class="btn" type="button" id="ler" disabled>Ler prints</button><p class="msg" id="msgPrints" role="status"></p></div>
+      <div class="obs" id="obs" hidden></div>
+    </section>
     <form id="formDados" novalidate>
+      <section class="grupo" id="secPeriodo">
+        <header><h3>Período</h3><p>Trimestre a que os números se referem</p></header>
+        <div class="campos">
+          <div class="f" id="fTri"><label for="pTri">Trimestre</label><select id="pTri"><option value="1">1º · janeiro–março</option><option value="2">2º · abril–junho</option><option value="3">3º · julho–setembro</option><option value="4">4º · outubro–dezembro</option></select></div>
+          <div class="f" id="fAno"><label for="pAno">Ano</label><input id="pAno" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+        </div>
+        <p class="pvp">No site: <b id="pvPeriodo"></b></p>
+      </section>
       <div id="grupos"></div>
     </form>
   </section>
@@ -158,12 +188,15 @@ h2{margin:8px 0 0;font-family:var(--title);font-weight:800;font-size:clamp(28px,
       $('#grupos').append(sec);
     }
     $('#grupos').querySelectorAll('input').forEach(i=>{i.addEventListener('input',atualizar);i.addEventListener('blur',()=>{const n=num(i.value);i.value=n===null?'':br(n)})});
+    const p=d.periodo||{};$('#pTri').value=String(p.trimestre||'');$('#pAno').value=p.ano||'';
+    $('#fTri').querySelector('.tag')?.remove();$('#fAno').querySelector('.tag')?.remove();
     atualizar();
   }
 
   function coletar(){
     const out={};
     $('#grupos').querySelectorAll('input').forEach(i=>{(out[i.dataset.g]??={})[i.dataset.c]=num(i.value)});
+    out.periodo={trimestre:Number($('#pTri').value)||null,ano:num($('#pAno').value)};
     return out;
   }
 
@@ -174,6 +207,9 @@ h2{margin:8px 0 0;font-family:var(--title);font-weight:800;font-size:clamp(28px,
       i.closest('.f').querySelector('.pv b').textContent=noSite(n,i.dataset.u);
       const dif=(n??null)!==(antes??null);i.closest('.f').classList.toggle('mudou',dif);if(dif)mudou++;
     });
+    const p0=original.periodo||{},p1=atual.periodo,TRI=['janeiro-março','abril-junho','julho-setembro','outubro-dezembro'];
+    for(const [k,el] of [['trimestre','#fTri'],['ano','#fAno']]){const dif=(p1[k]??null)!==(p0[k]??null);$(el).classList.toggle('mudou',dif);if(dif)mudou++}
+    $('#pvPeriodo').textContent=p1.trimestre&&p1.ano?`Dados do trimestre ${TRI[p1.trimestre-1]} de ${p1.ano} · Q${p1.trimestre}`:'—';
     const s=atual.seguidores,redes=['instagram','tiktok','twitch','youtube'].map(k=>s[k]);
     const soma=redes.every(n=>n!==null)?redes.reduce((a,b)=>a+b,0):null;
     $('#total').innerHTML=soma!==null
@@ -182,6 +218,57 @@ h2{margin:8px 0 0;font-family:var(--title);font-weight:800;font-size:clamp(28px,
     $('#salvar').disabled=!mudou;
     const m=$('#msgSalvar');m.className='msg';m.textContent=mudou?`${mudou} ${mudou>1?'campos alterados':'campo alterado'}. Clique em salvar.`:'Nenhuma alteração.';
   }
+
+  // ---- Prints: reduz cada imagem no navegador (limite de envio da Vercel) e manda para /api/ler-prints
+  let fotos=[];
+  const reduzir=async file=>{
+    const bmp=await createImageBitmap(file);const k=Math.min(1,1568/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const url=c.toDataURL('image/jpeg',.85);return {url,tipo:'image/jpeg',dados:url.split(',')[1]};
+  };
+  function desenharFotos(){
+    $('#thumbs').innerHTML='';
+    fotos.forEach((f,n)=>{const d=document.createElement('div');d.className='th';d.innerHTML=`<img alt="Print ${n+1}" src="${f.url}"><button type="button" aria-label="Remover print ${n+1}">×</button>`;
+      d.querySelector('button').onclick=()=>{fotos.splice(n,1);desenharFotos()};$('#thumbs').append(d)});
+    $('#ler').disabled=!fotos.length;
+  }
+  function limparPrints(){fotos=[];desenharFotos();$('#obs').hidden=true;$('#msgPrints').textContent=''}
+  async function adicionar(lista){
+    const m=$('#msgPrints');m.className='msg';
+    for(const file of lista){
+      if(!/^image\/(png|jpeg|webp)$/.test(file.type)){m.className='msg err';m.textContent=`"${file.name}" não é PNG, JPG ou WebP.`;continue}
+      if(fotos.length>=8){m.className='msg err';m.textContent='Máximo de 8 prints por vez.';break}
+      try{fotos.push(await reduzir(file))}catch(e){m.className='msg err';m.textContent=`Não consegui abrir "${file.name}".`}
+    }
+    desenharFotos();
+  }
+  $('#arquivos').addEventListener('change',e=>{adicionar([...e.target.files]);e.target.value=''});
+  const drop=$('#drop');
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+  drop.addEventListener('drop',e=>adicionar([...e.dataTransfer.files]));
+
+  function marcarLido(f){if(!f.querySelector('.tag.lt'))f.querySelector('label').insertAdjacentHTML('afterend','<span class="tag lt">Lido da print</span>')}
+  $('#ler').addEventListener('click',async()=>{
+    const b=$('#ler'),m=$('#msgPrints');b.disabled=true;m.className='msg';m.textContent='Lendo as prints… (pode levar até 1 minuto)';$('#obs').hidden=true;
+    try{
+      const j=await api('/api/ler-prints',{method:'POST',body:JSON.stringify({imagens:fotos.map(f=>({tipo:f.tipo,dados:f.dados}))})});
+      let n=0;
+      for(const [g,cs] of Object.entries(j.valores||{}))for(const [c,v] of Object.entries(cs)){
+        const i=document.getElementById(g+'-'+c);if(!i)continue;i.value=br(v);marcarLido(i.closest('.f'));n++;
+      }
+      if(j.periodo){$('#pTri').value=String(j.periodo.trimestre);$('#pAno').value=j.periodo.ano;marcarLido($('#fTri'));marcarLido($('#fAno'))}
+      atualizar();
+      if(j.observacoes){$('#obs').hidden=false;$('#obs').textContent='Observações da leitura: '+j.observacoes}
+      m.className=n?'msg ok':'msg err';
+      m.textContent=n?`${n} ${n>1?'números encontrados':'número encontrado'}. Confira os campos marcados e clique em Salvar.`:'Nenhuma métrica do mídia kit foi encontrada nessas prints.';
+      if(n)document.querySelector('.tag.lt')?.closest('.f')?.scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(e){
+      if(e.status===401){tela('login');$('#msgLogin').className='msg err';$('#msgLogin').textContent='Sua sessão expirou. Entre de novo.';return}
+      m.className='msg err';m.textContent=e.message;
+    }finally{b.disabled=!fotos.length}
+  });
 
   async function carregar(){
     try{const j=await api('/api/dados');montar(j.dados);tela('editor')}
@@ -200,13 +287,14 @@ h2{margin:8px 0 0;font-family:var(--title);font-weight:800;font-size:clamp(28px,
     const b=$('#salvar'),m=$('#msgSalvar');b.disabled=true;m.className='msg';m.textContent='Salvando…';
     try{
       const j=await api('/api/dados',{method:'PUT',body:JSON.stringify({dados:coletar()})});
-      montar(j.dados);m.className='msg ok';m.textContent='Salvo! O site atualiza em cerca de 1 minuto.';
+      montar(j.dados);limparPrints();m.className='msg ok';m.textContent='Salvo! O site atualiza em cerca de 1 minuto.';
     }catch(e){
       if(e.status===401){tela('login');$('#msgLogin').className='msg err';$('#msgLogin').textContent='Sua sessão expirou. Entre de novo; as alterações não salvas se perderam.';return}
       m.className='msg err';m.textContent=e.message;b.disabled=false;
     }
   });
 
+  $('#pTri').addEventListener('change',atualizar);$('#pAno').addEventListener('input',atualizar);
   $('#sair').addEventListener('click',async()=>{try{await api('/api/login',{method:'DELETE'})}catch(e){}tela('login')});
   addEventListener('beforeunload',e=>{if(!$('#barra').hidden&&!$('#salvar').disabled){e.preventDefault();e.returnValue=''}});
 

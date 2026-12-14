@@ -120,6 +120,14 @@ function validar(entrada) {
       limpo[grupo][c] = n;
     }
   }
+  // Período (trimestre 1-4 e ano) dos números.
+  const p = entrada && entrada.periodo;
+  if (p) {
+    const tri = Number(p.trimestre), ano = Number(p.ano);
+    if (![1, 2, 3, 4].includes(tri)) erros.push('periodo.trimestre precisa ser 1, 2, 3 ou 4');
+    else if (!Number.isInteger(ano) || ano < 2020 || ano > 2100) erros.push('periodo.ano inválido');
+    else limpo.periodo = { trimestre: tri, ano };
+  }
   return { limpo, erros };
 }
 
